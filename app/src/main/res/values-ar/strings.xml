@@ -28,7 +28,6 @@
     <!-- About -->
     <string name="about_title">☕ حول</string>
     <string name="copyright">©2024–2026 LeviMC. جميع الحقوق محفوظة.</string>
-    <string name="font_license">يستخدم هذا التطبيق خط Misans.</string>
     <string name="about_footer_github">GitHub: https://github.com/LiteLDev/LeviLauncher-Android</string>
     <string name="quick_actions_title">إجراءات سريعة</string>
     <string name="content_mgmt_section_title">إدارة المحتوى</string>

@@ -28,7 +28,6 @@
     <!-- About -->
     <string name="about_title">☕ পরিচিতি</string>
     <string name="copyright">©2024–2026 LeviMC. সর্বস্বত্ব সংরক্ষিত।</string>
-    <string name="font_license">এই অ্যাপে Misans ফন্ট ব্যবহৃত হয়।</string>
     <string name="about_footer_github">GitHub: https://github.com/LiteLDev/LeviLauncher-Android</string>
     <string name="quick_actions_title">দ্রুত কাজ</string>
     <string name="content_mgmt_section_title">কনটেন্ট পরিচালনা</string>

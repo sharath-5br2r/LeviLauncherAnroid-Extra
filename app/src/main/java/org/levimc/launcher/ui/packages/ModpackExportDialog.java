@@ -20,7 +20,6 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import androidx.core.content.res.ResourcesCompat;
 
 import org.levimc.launcher.R;
 import org.levimc.launcher.core.packages.InstanceContent;
@@ -160,8 +159,6 @@ public final class ModpackExportDialog {
             box.setText(label);
             box.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
             box.setTextColor(a.getColor(R.color.on_surface));
-            Typeface font = ResourcesCompat.getFont(a, R.font.misans);
-            if (font != null) box.setTypeface(font);
             box.setChecked(true);
             box.setEnabled(!it.required);
             items.addView(box, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -222,7 +219,7 @@ public final class ModpackExportDialog {
         TextView t = new TextView(c);
         t.setText(text);
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-        t.setTypeface(ResourcesCompat.getFont(c, R.font.misans), Typeface.BOLD);
+        t.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         t.setTextColor(c.getColor(R.color.text_secondary));
         int pad = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, gap ? 8 : 0, c.getResources().getDisplayMetrics());
         t.setPadding(0, pad, 0, 0);

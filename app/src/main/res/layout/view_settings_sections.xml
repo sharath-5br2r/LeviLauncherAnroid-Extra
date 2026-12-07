@@ -1036,9 +1036,6 @@
                             <TextView
                                 style="@style/settings_RowDesc"
                                 android:text="@string/copyright" />
-                            <TextView
-                                style="@style/settings_RowDesc"
-                                android:text="@string/font_license" />
                         </LinearLayout>
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/settings_btn_github"

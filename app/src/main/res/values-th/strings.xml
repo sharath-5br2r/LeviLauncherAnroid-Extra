@@ -28,7 +28,6 @@
     <!-- About -->
     <string name="about_title">☕ เกี่ยวกับ</string>
     <string name="copyright">©2024–2026 LeviMC สงวนลิขสิทธิ์ทั้งหมด</string>
-    <string name="font_license">แอปนี้ใช้แบบอักษร Misans</string>
     <string name="about_footer_github">GitHub: https://github.com/LiteLDev/LeviLauncher-Android</string>
     <string name="quick_actions_title">การดำเนินการด่วน</string>
     <string name="content_mgmt_section_title">จัดการเนื้อหา</string>

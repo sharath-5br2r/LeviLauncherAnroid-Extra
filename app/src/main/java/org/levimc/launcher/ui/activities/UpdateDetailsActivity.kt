@@ -89,7 +89,7 @@ class UpdateDetailsActivity : ComponentActivity() {
         }
     }
 
-    private val misans = FontFamily.Default
+    private val defaultFont = FontFamily.Default
     private lateinit var updater: GithubReleaseUpdater
     private lateinit var notificationPermissionLauncher: ActivityResultLauncher<String>
     private var permissionResultLauncher: ActivityResultLauncher<Intent>? = null
@@ -188,9 +188,9 @@ class UpdateDetailsActivity : ComponentActivity() {
         val baseTypography = MaterialTheme.typography
         val typography = remember(baseTypography) {
             baseTypography.copy(
-                labelLarge = baseTypography.labelLarge.copy(fontFamily = misans),
-                bodyLarge = baseTypography.bodyLarge.copy(fontFamily = misans),
-                bodyMedium = baseTypography.bodyMedium.copy(fontFamily = misans),
+                labelLarge = baseTypography.labelLarge.copy(fontFamily = defaultFont),
+                bodyLarge = baseTypography.bodyLarge.copy(fontFamily = defaultFont),
+                bodyMedium = baseTypography.bodyMedium.copy(fontFamily = defaultFont),
             )
         }
         MaterialTheme(
@@ -238,7 +238,7 @@ class UpdateDetailsActivity : ComponentActivity() {
                         fontSize = 16.sp,
                         lineHeight = 22.sp,
                         fontWeight = FontWeight.Medium,
-                        fontFamily = misans,
+                        fontFamily = defaultFont,
                         color = colorScheme.onSurface,
                     ),
                     textAlign = TextAlign.Center,
@@ -255,7 +255,7 @@ class UpdateDetailsActivity : ComponentActivity() {
                 ) {
                     Text(
                         text = stringResource(R.string.update_now),
-                        style = TextStyle(fontSize = 15.sp, fontWeight = FontWeight.Medium, fontFamily = misans),
+                        style = TextStyle(fontSize = 15.sp, fontWeight = FontWeight.Medium, fontFamily = defaultFont),
                     )
                 }
                 Spacer(Modifier.height(8.dp))
@@ -270,7 +270,7 @@ class UpdateDetailsActivity : ComponentActivity() {
                 ) {
                     Text(
                         text = stringResource(R.string.cancel),
-                        style = TextStyle(fontSize = 15.sp, fontWeight = FontWeight.Medium, fontFamily = misans),
+                        style = TextStyle(fontSize = 15.sp, fontWeight = FontWeight.Medium, fontFamily = defaultFont),
                     )
                 }
             }
@@ -332,7 +332,7 @@ class UpdateDetailsActivity : ComponentActivity() {
                                     fontSize = 20.sp,
                                     lineHeight = 26.sp,
                                     fontWeight = FontWeight.Bold,
-                                    fontFamily = misans,
+                                    fontFamily = defaultFont,
                                     color = colorScheme.onSurface,
                                 ),
                                 textAlign = TextAlign.Center,
@@ -362,7 +362,7 @@ class UpdateDetailsActivity : ComponentActivity() {
                 ) {
                     Text(
                         text = stringResource(R.string.cancel),
-                        style = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Medium, fontFamily = misans),
+                        style = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Medium, fontFamily = defaultFont),
                     )
                 }
                 Spacer(Modifier.weight(1f))
@@ -378,7 +378,7 @@ class UpdateDetailsActivity : ComponentActivity() {
                 ) {
                     Text(
                         text = stringResource(R.string.update_now),
-                        style = TextStyle(fontSize = 15.sp, fontWeight = FontWeight.SemiBold, fontFamily = misans),
+                        style = TextStyle(fontSize = 15.sp, fontWeight = FontWeight.SemiBold, fontFamily = defaultFont),
                     )
                 }
             }
@@ -398,7 +398,7 @@ class UpdateDetailsActivity : ComponentActivity() {
                 style = TextStyle(
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium,
-                    fontFamily = misans,
+                    fontFamily = defaultFont,
                     color = colorScheme.onSurface.copy(alpha = 0.72f),
                 ),
                 textAlign = TextAlign.Center,
@@ -421,7 +421,7 @@ class UpdateDetailsActivity : ComponentActivity() {
                 style = TextStyle(
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Medium,
-                    fontFamily = misans,
+                    fontFamily = defaultFont,
                     color = colorScheme.onSurface.copy(alpha = 0.7f),
                 ),
                 textAlign = TextAlign.Center,
@@ -446,7 +446,7 @@ class UpdateDetailsActivity : ComponentActivity() {
                 },
                 style = TextStyle(
                     fontSize = 12.sp,
-                    fontFamily = misans,
+                    fontFamily = defaultFont,
                     color = colorScheme.onSurface.copy(alpha = 0.6f),
                 ),
                 textAlign = TextAlign.Center,

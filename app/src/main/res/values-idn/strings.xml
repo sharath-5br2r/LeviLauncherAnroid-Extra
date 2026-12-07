@@ -31,7 +31,6 @@
     <!-- About -->
     <string name="about_title">☕ Tentang</string>
     <string name="copyright">©2024–2026 LeviMC. Seluruh hak cipta dilindungi.</string>
-    <string name="font_license">Aplikasi ini menggunakan font Misans..</string>
     <string name="about_footer_github">GitHub: https://github.com/LiteLDev/LeviLauncher-Android</string>
     <string name="quick_actions_title">Tindakan Cepat</string>
     <string name="content_mgmt_section_title">Manajemen Konten</string>
