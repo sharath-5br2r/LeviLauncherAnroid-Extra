@@ -63,16 +63,6 @@
     <init>();
 }
 
--keep class org.levimc.launcher.core.news.NewsFeed {
-    !static !transient <fields>;
-    <init>();
-}
-
--keep class org.levimc.launcher.core.news.NewsItem {
-    !static !transient <fields>;
-    <init>();
-}
-
 -dontwarn java.awt.**
 -dontwarn javafx.**
 -dontwarn javax.swing.**

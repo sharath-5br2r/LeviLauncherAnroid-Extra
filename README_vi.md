@@ -1,8 +1,8 @@
 <div align="center">
 
-![LeviLauncher Modder Logo](https://avatars.githubusercontent.com/u/78095377?s=200&v=4)
+![LeviLauncherAndroid-Extra Logo](https://avatars.githubusercontent.com/u/78095377?s=200&v=4)
 
-# LeviLauncher for Android (Modder ver.)
+# LeviLauncherAndroid-Extra
 
 🇺🇸 [English](README.md) | **🇻🇳 Tiếng Việt (Vietnamese)** | 🇯🇵 [日本語 (Japanese)](README_jp.md) | 🇷🇺 [Русский (Russian)](README_ru.md) | 🇨🇳 [中文 (Chinese)](README_zh.md)
 
@@ -10,11 +10,11 @@
 
 **Launcher Android gọn nhẹ cho Minecraft: Bedrock Edition**
 
-[![GitHub Release](https://img.shields.io/github/v/release/sang765/LeviDroid-Modder?style=flat-square&color=blue)](https://github.com/sang765/LeviDroid-Modder/releases)
-[![License: Apache 2.0](https://img.shields.io/github/license/sang765/LeviDroid-Modder)](https://github.com/sang765/LeviDroid-Modder/blob/main/LICENSE)
-[![Issues](https://img.shields.io/github/issues/sang765/LeviDroid-Modder?style=flat-square&color=red)](https://github.com/sang765/LeviDroid-Modder/issues)
-[![Stars](https://img.shields.io/github/stars/sang765/LeviDroid-Modder?style=flat-square&color=yellow)](https://github.com/sang765/LeviDroid-Modder)
-[![Downloads](https://img.shields.io/github/downloads/sang765/LeviDroid-Modder/total.svg)](https://github.com/sang765/LeviDroid-Modder/releases)
+[![GitHub Release](https://img.shields.io/github/v/release/sharath-5br2r/LeviLauncherAnroid-Extra?style=flat-square&color=blue)](https://github.com/sharath-5br2r/LeviLauncherAnroid-Extra/releases)
+[![License: Apache 2.0](https://img.shields.io/github/license/sharath-5br2r/LeviLauncherAnroid-Extra)](https://github.com/sharath-5br2r/LeviLauncherAnroid-Extra/blob/main/LICENSE)
+[![Issues](https://img.shields.io/github/issues/sharath-5br2r/LeviLauncherAnroid-Extra?style=flat-square&color=red)](https://github.com/sharath-5br2r/LeviLauncherAnroid-Extra/issues)
+[![Stars](https://img.shields.io/github/stars/sharath-5br2r/LeviLauncherAnroid-Extra?style=flat-square&color=yellow)](https://github.com/sharath-5br2r/LeviLauncherAnroid-Extra)
+[![Downloads](https://img.shields.io/github/downloads/sharath-5br2r/LeviLauncherAnroid-Extra/total.svg)](https://github.com/sharath-5br2r/LeviLauncherAnroid-Extra/releases)
 [![Android](https://img.shields.io/badge/Android-9.0%2B-green?style=flat-square&logo=android)](https://www.android.com/)
 
 <table>
@@ -46,11 +46,11 @@ https://github.com/user-attachments/assets/f69146c1-725c-46e7-9983-0768f6841910
 
 ## Giới thiệu
 
-LeviLauncher Modder là một launcher Android gọn nhẹ, mã nguồn mở, được thiết kế riêng cho người chơi chính chủ của Minecraft: Bedrock Edition (MCBE). Đây là một lựa chọn linh hoạt và thân thiện hơn so với cách cài đặt chuẩn qua Google Play, cho phép bạn quản lý nhiều phiên bản game và mở rộng tính năng bằng các module bên ngoài.
+LeviLauncherAndroid-Extra là một launcher Android gọn nhẹ, mã nguồn mở, được thiết kế riêng cho người chơi chính chủ của Minecraft: Bedrock Edition (MCBE). Đây là một lựa chọn linh hoạt và thân thiện hơn so với cách cài đặt chuẩn qua Google Play, cho phép bạn quản lý nhiều phiên bản game và mở rộng tính năng bằng các module bên ngoài.
 
-LeviLauncher Modder là một fork độc lập của [LeviLauncher](https://github.com/LiteLDev/LeviLauncher-Android) gốc, do [nhóm LeviMC](https://github.com/LiteLDev) phát triển, được [sang765](https://github.com/sang765) duy trì trong kho lưu trữ này.
+LeviLauncherAndroid-Extra là một fork độc lập của [LeviLauncher](https://github.com/LiteLDev/LeviLauncher-Android) gốc, do [nhóm LeviMC](https://github.com/LiteLDev) phát triển, được [sharath-5br2r](https://github.com/sharath-5br2r) duy trì trong kho lưu trữ này.
 
-LeviLauncher Modder cho phép bạn nhập file APK Minecraft chính chủ của mình và chạy trực tiếp mà không cần cài đặt vào hệ thống. Launcher hỗ trợ nạp các module native SO bên ngoài để nâng cao gameplay, cung cấp hệ thống quản lý đa phiên bản vững chắc với sự cô lập hoàn toàn giữa các bản cài đặt, đồng thời tích hợp sẵn công cụ quản lý resource pack và thế giới. Dù bạn muốn sắp xếp các phiên bản game khác nhau, test các bản mod, hay tối ưu hóa trải nghiệm chơi, LeviLauncher Modder đều mang đến sự linh hoạt bạn cần.
+LeviLauncherAndroid-Extra cho phép bạn nhập file APK Minecraft chính chủ của mình và chạy trực tiếp mà không cần cài đặt vào hệ thống. Launcher hỗ trợ nạp các module native SO bên ngoài để nâng cao gameplay, cung cấp hệ thống quản lý đa phiên bản vững chắc với sự cô lập hoàn toàn giữa các bản cài đặt, đồng thời tích hợp sẵn công cụ quản lý resource pack và thế giới. Dù bạn muốn sắp xếp các phiên bản game khác nhau, test các bản mod, hay tối ưu hóa trải nghiệm chơi, LeviLauncherAndroid-Extra đều mang đến sự linh hoạt bạn cần.
 
 ---
 
@@ -74,8 +74,8 @@ LeviLauncher Modder cho phép bạn nhập file APK Minecraft chính chủ của
 - **Log crash có thể sao chép** – Hộp thoại crash game có nút sao chép toàn bộ log vào bộ nhớ tạm, giúp báo cáo vấn đề dễ dàng hơn.
 - **CurseForge thành tùy chọn** – Phần duyệt CurseForge sẽ tự động bị ẩn trong các bản build biên dịch không có CurseForge API key, thay vì luôn hiển thị rồi báo lỗi khi request.
 - **Màu nhấn theo wallpaper** – Cài đặt màu chủ đề có tùy chọn "Dùng màu wallpaper", tự chọn màu nhấn từ hình nền của bạn. Trên Android 11 trở xuống, tùy chọn này sẽ xin quyền truy cập Bộ nhớ khi không đọc được wallpaper.
-- **Giao diện đổi thương hiệu & phần credits** – Ứng dụng mang tên "LeviLauncher Modder", với một thẻ giới thiệu dành cho [sang765](https://github.com/sang765) trên màn hình Giới thiệu.
-- **Phương thức cập nhật thay thế** – Khác với bản gốc, bản Modder còn có thể được cập nhật qua Shizuku hoặc root.
+- **Giao diện đổi thương hiệu & phần credits** – Ứng dụng mang tên "LeviLauncherAndroid-Extra", với một thẻ giới thiệu dành cho [sang765](https://github.com/sang765) trên màn hình Giới thiệu.
+- **Phương thức cập nhật thay thế** – Khác với bản gốc, bản Extra còn có thể được cập nhật qua Shizuku hoặc root.
 - **Danh mục mod bên ngoài** – Màn hình Mods liên kết tới một danh mục mod cộng đồng có thể duyệt, với tìm kiếm, lọc tương thích theo phiên bản Minecraft đã chọn và cài đặt chỉ bằng một chạm.
 - **Nhập mod từ GitHub & cập nhật** – Hộp thoại Thêm Mod nhập các file `.so`/`.levipack` từ release mới nhất của một repository (chấp nhận URL repository, `user/repo`, hoặc `user repo`), cảnh báo khi mod nhắm vào phiên bản Minecraft khác, và ghi nhớ nguồn để danh sách mod có thể đánh dấu các phiên bản mới hơn ("Version 1.0 ⬆ 1.1") và cài đặt chúng chỉ bằng một chạm.
 - **Tích hợp Xbox Friends** – Thẻ tab Khởi chạy hiển thị một thẻ bạn bè với avatar, hiệu ứng sáng khi online và presence. Màn hình bạn bè đầy đủ hỗ trợ tìm kiếm, thêm/gỡ, lời mời vào và gửi đi kèm hủy lời mời, liên kết hồ sơ, và tự động làm mới khi khởi động, đổi tài khoản và sau khi hoàn tất thao tác.
@@ -89,7 +89,7 @@ LeviLauncher Modder cho phép bạn nhập file APK Minecraft chính chủ của
 
 ## Yêu cầu hệ thống
 
-Trước khi cài đặt LeviLauncher Modder, hãy đảm bảo thiết bị của bạn đáp ứng các thông số tối thiểu sau:
+Trước khi cài đặt LeviLauncherAndroid-Extra, hãy đảm bảo thiết bị của bạn đáp ứng các thông số tối thiểu sau:
 
 - **Hệ điều hành:** Android 9.0 (API 28) trở lên
 - **Kiến trúc thiết bị:** ARM64 (v8a) hoặc ARM32 (v7a)
@@ -106,25 +106,25 @@ Trước khi cài đặt LeviLauncher Modder, hãy đảm bảo thiết bị c�
 
 ### Điều kiện tiên quyết
 
-Trước khi tiến hành cài đặt LeviLauncher Modder, hãy đảm bảo bạn đã có bản Minecraft Bedrock Edition có bản quyền của riêng mình — dù đã cài sẵn trên thiết bị (từ bất kỳ nguồn chính chủ nào) hay ở dạng file `.apk`/`.apks` để nhập vào launcher.
+Trước khi tiến hành cài đặt LeviLauncherAndroid-Extra, hãy đảm bảo bạn đã có bản Minecraft Bedrock Edition có bản quyền của riêng mình — dù đã cài sẵn trên thiết bị (từ bất kỳ nguồn chính chủ nào) hay ở dạng file `.apk`/`.apks` để nhập vào launcher.
 
 ### Các bước cài đặt
 
-1. Truy cập [Trang Releases](https://github.com/sang765/LeviDroid-Modder/releases) và tải bản phát hành mới nhất. Mỗi bản phát hành gồm ba APK: `-arm64-v8a` cho hầu hết thiết bị hiện đại, `-armeabi-v7a` cho các thiết bị 32-bit cũ hơn, và `-universal` gộp cả hai nếu bạn không chắc nên chọn bản nào
+1. Truy cập [Trang Releases](https://github.com/sharath-5br2r/LeviLauncherAnroid-Extra/releases) và tải bản phát hành mới nhất. Mỗi bản phát hành gồm ba APK: `-arm64-v8a` cho hầu hết thiết bị hiện đại, `-armeabi-v7a` cho các thiết bị 32-bit cũ hơn, và `-universal` gộp cả hai nếu bạn không chắc nên chọn bản nào
 2. Mở Cài đặt trên thiết bị và vào mục Bảo mật hoặc Ứng dụng
 3. Bật "Nguồn không xác định" hoặc "Cho phép cài đặt từ nguồn không xác định" để cho phép cài APK
 4. Dùng trình quản lý tệp tìm file APK vừa tải và chạm để cài đặt
 5. Cấp các quyền cần thiết khi được yêu cầu trong quá trình cài đặt
-6. Sau khi cài xong, mở LeviLauncher Modder từ ngăn kéo ứng dụng
+6. Sau khi cài xong, mở LeviLauncherAndroid-Extra từ ngăn kéo ứng dụng
 
 > [!IMPORTANT]  
-> LeviLauncher Modder — giống như dự án upstream LeviLauncher — yêu cầu một bản Minecraft Bedrock Edition chính chủ, có bản quyền. Đừng dùng launcher này với các phiên bản game lậu hoặc không được cấp phép. Hãy đảm bảo giấy phép Minecraft của bạn còn hiệu lực và đã liên kết đúng với tài khoản Microsoft.
+> LeviLauncherAndroid-Extra — giống như dự án upstream LeviLauncher — yêu cầu một bản Minecraft Bedrock Edition chính chủ, có bản quyền. Đừng dùng launcher này với các phiên bản game lậu hoặc không được cấp phép. Hãy đảm bảo giấy phép Minecraft của bạn còn hiệu lực và đã liên kết đúng với tài khoản Microsoft.
 
 ---
 
 ## Thiết lập môi trường phát triển
 
-Nếu bạn muốn build LeviLauncher Modder từ mã nguồn hoặc đóng góp cho dự án, hãy làm theo các bước sau để thiết lập môi trường phát triển:
+Nếu bạn muốn build LeviLauncherAndroid-Extra từ mã nguồn hoặc đóng góp cho dự án, hãy làm theo các bước sau để thiết lập môi trường phát triển:
 
 ### Điều kiện tiên quyết
 
@@ -136,10 +136,10 @@ Nếu bạn muốn build LeviLauncher Modder từ mã nguồn hoặc đóng góp
 
 ### Hướng dẫn thiết lập
 
-1. Clone kho lưu trữ LeviLauncher Modder:
+1. Clone kho lưu trữ LeviLauncherAndroid-Extra:
 
    ```bash
-   git clone https://github.com/sang765/LeviDroid-Modder.git
+   git clone https://github.com/sharath-5br2r/LeviLauncherAnroid-Extra.git
    ```
 
 2. Mở thư mục dự án trong Android Studio
@@ -156,7 +156,7 @@ Nếu bạn muốn build LeviLauncher Modder từ mã nguồn hoặc đóng góp
 
 > **Mẹo build:** Để build nhanh hơn trong lúc phát triển, dùng `Build > Make Project` để biên dịch incremental thay vì build lại toàn bộ.
 
-Tên project trong Gradle settings là `levilauncher`, còn kho lưu trữ là `LeviDroid-Modder`. Để build từ dòng lệnh:
+Tên project trong Gradle settings là `levilauncher`, còn kho lưu trữ là `LeviLauncherAnroid-Extra`. Để build từ dòng lệnh:
 
 ```bash
 ./gradlew assembleDebug
@@ -170,13 +170,13 @@ Trên Windows, chạy `.\gradlew.bat assembleDebug`. Hãy cài một bản Minec
 
 [![Languages](https://hosted.weblate.org/widget/levidroid-modder/multi-grey.svg)](https://hosted.weblate.org/engage/levidroid-modder/)
 
-Hãy giúp dịch LeviLauncher Modder sang ngôn ngữ của bạn trên [Hosted Weblate](https://hosted.weblate.org/projects/levidroid-modder/). Tiếng Anh là ngôn ngữ gốc; các bản dịch được duy trì theo từng ngôn ngữ (resource `values-<lang>`) và phát hành cùng bản tiếp theo.
+Hãy giúp dịch LeviLauncherAndroid-Extra sang ngôn ngữ của bạn trên [Hosted Weblate](https://hosted.weblate.org/projects/levidroid-modder/). Tiếng Anh là ngôn ngữ gốc; các bản dịch được duy trì theo từng ngôn ngữ (resource `values-<lang>`) và phát hành cùng bản tiếp theo.
 
 ---
 
 ## Hướng dẫn đóng góp
 
-Chúng tôi hoan nghênh sự đóng góp từ cộng đồng để cải thiện LeviLauncher Modder. Để đảm bảo codebase chất lượng cao và sự hợp tác trơn tru, xin hãy tuân thủ các hướng dẫn sau:
+Chúng tôi hoan nghênh sự đóng góp từ cộng đồng để cải thiện LeviLauncherAndroid-Extra. Để đảm bảo codebase chất lượng cao và sự hợp tác trơn tru, xin hãy tuân thủ các hướng dẫn sau:
 
 ### Chất lượng code
 
@@ -206,27 +206,27 @@ Gửi PR kèm mô tả chi tiết về các thay đổi, nêu rõ vấn đề đ
 
 Tuân thủ Bộ Quy tắc Ứng xử của chúng tôi để duy trì một môi trường tôn trọng và hòa nhập. Đóng góp ý kiến một cách xây dựng, tôn trọng công sức của người khác và giao tiếp chuyên nghiệp với tất cả các cộng tác viên.
 
-**Trước khi gửi:** Chạy một chu trình build đầy đủ và test trên ít nhất một thiết bị để giảm thiểu lỗi. Chúng tôi xem xét mọi đóng góp nhanh chóng và trân trọng những nỗ lực của bạn nhằm nâng cao LeviLauncher Modder.
+**Trước khi gửi:** Chạy một chu trình build đầy đủ và test trên ít nhất một thiết bị để giảm thiểu lỗi. Chúng tôi xem xét mọi đóng góp nhanh chóng và trân trọng những nỗ lực của bạn nhằm nâng cao LeviLauncherAndroid-Extra.
 
 ---
 
 ## Hướng dẫn sử dụng
 
-LeviLauncher Modder được thiết kế cho những người chơi chính chủ của Minecraft Bedrock Edition. Xin hãy tôn trọng các hướng dẫn và điều khoản sử dụng sau:
+LeviLauncherAndroid-Extra được thiết kế cho những người chơi chính chủ của Minecraft Bedrock Edition. Xin hãy tôn trọng các hướng dẫn và điều khoản sử dụng sau:
 
 ### Các cách sử dụng được phép
 
-- Sửa đổi LeviLauncher Modder cho mục đích chơi cá nhân và test tính năng mới
-- Tạo nội dung giáo dục (video, tutorial, bài blog) giới thiệu các khả năng của LeviLauncher Modder
+- Sửa đổi LeviLauncherAndroid-Extra cho mục đích chơi cá nhân và test tính năng mới
+- Tạo nội dung giáo dục (video, tutorial, bài blog) giới thiệu các khả năng của LeviLauncherAndroid-Extra
 - Fork kho lưu trữ cho mục đích học hỏi hoặc tạo các dự án phái sinh, miễn là bạn tuân thủ Apache License 2.0
 - Chia sẻ các phiên bản đã sửa đổi của bạn cho người khác, miễn là bạn tuân thủ các điều khoản Apache License 2.0
 
 ### Các cách sử dụng bị cấm
 
-- Không được tự nhận LeviLauncher Modder là của mình mà không ghi công dự án LeviLauncher gốc cùng các tác giả của nó
-- Không được dùng LeviLauncher Modder để vi phạm các thỏa thuận người dùng của Mojang hoặc Microsoft
+- Không được tự nhận LeviLauncherAndroid-Extra là của mình mà không ghi công dự án LeviLauncher gốc cùng các tác giả của nó
+- Không được dùng LeviLauncherAndroid-Extra để vi phạm các thỏa thuận người dùng của Mojang hoặc Microsoft
 
-> **Miễn trừ trách nhiệm:** Các tác giả và cộng tác viên của LeviLauncher Modder không chịu trách nhiệm cho các lệnh cấm, thiệt hại hoặc vấn đề phát sinh từ việc sử dụng phần mềm này. Hãy dùng nó dưới rủi ro của riêng bạn và theo đúng điều khoản dịch vụ của Minecraft.
+> **Miễn trừ trách nhiệm:** Các tác giả và cộng tác viên của LeviLauncherAndroid-Extra không chịu trách nhiệm cho các lệnh cấm, thiệt hại hoặc vấn đề phát sinh từ việc sử dụng phần mềm này. Hãy dùng nó dưới rủi ro của riêng bạn và theo đúng điều khoản dịch vụ của Minecraft.
 
 Để xem chi tiết pháp lý đầy đủ, hãy tham khảo các tệp LICENSE và NOTICE trong kho lưu trữ.
 
@@ -234,7 +234,7 @@ LeviLauncher Modder được thiết kế cho những người chơi chính ch�
 
 ## Ghi công & Lời cảm ơn
 
-LeviLauncher Modder sẽ không thể thành hiện thực nếu không có sự đóng góp và hỗ trợ của nhiều cá nhân và tổ chức tài năng:
+LeviLauncherAndroid-Extra sẽ không thể thành hiện thực nếu không có sự đóng góp và hỗ trợ của nhiều cá nhân và tổ chức tài năng:
 
 ### Lời cảm ơn đặc biệt
 
@@ -250,13 +250,13 @@ LeviLauncher Modder sẽ không thể thành hiện thực nếu không có sự
 
 **Người duy trì:** [sang765](https://github.com/sang765)
 
-**Kho lưu trữ dự án:** [https://github.com/sang765/LeviDroid-Modder](https://github.com/sang765/LeviDroid-Modder)
+**Kho lưu trữ dự án:** [https://github.com/sharath-5br2r/LeviLauncherAnroid-Extra](https://github.com/sharath-5br2r/LeviLauncherAnroid-Extra)
 
 **Kho lưu trữ gốc:** [https://github.com/LiteLDev/LeviLauncher-Android](https://github.com/LiteLDev/LeviLauncher-Android)
 
 **Tài liệu:** [levimc.org/LeviLauncher](https://levimc.org/LeviLauncher/?platform=android) · mod native: [levimc.org/LeviLamina](https://levimc.org/LeviLamina/developer_guides/android/)
 
-**Báo lỗi:** [Trang GitHub Issues](https://github.com/sang765/LeviDroid-Modder/issues)
+**Báo lỗi:** [Trang GitHub Issues](https://github.com/sharath-5br2r/LeviLauncherAnroid-Extra/issues)
 
 **Để được hỗ trợ và đặt câu hỏi:** Hãy tạo issue trên kho lưu trữ GitHub này
 
@@ -265,11 +265,11 @@ LeviLauncher Modder sẽ không thể thành hiện thực nếu không có sự
 ## Lịch sử Star
 
 <div align="center">
-<a href="https://star-history.com/#sang765/LeviDroid-Modder&Date">
+<a href="https://star-history.com/#sharath-5br2r/LeviLauncherAnroid-Extra&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=sang765/LeviDroid-Modder&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=sang765/LeviDroid-Modder&type=Date" />
-    <img alt="Biểu đồ lịch sử Star" src="https://api.star-history.com/svg?repos=sang765/LeviDroid-Modder&type=Date" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=sharath-5br2r/LeviLauncherAnroid-Extra&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=sharath-5br2r/LeviLauncherAnroid-Extra&type=Date" />
+    <img alt="Biểu đồ lịch sử Star" src="https://api.star-history.com/svg?repos=sharath-5br2r/LeviLauncherAnroid-Extra&type=Date" />
   </picture>
 </a>
 </div>
@@ -279,8 +279,8 @@ LeviLauncher Modder sẽ không thể thành hiện thực nếu không có sự
 ## Các cộng tác viên
 
 <div align="center">
-<a href="https://github.com/sang765/LeviDroid-Modder/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=sang765/LeviDroid-Modder" alt="Cộng tác viên" />
+<a href="https://github.com/sharath-5br2r/LeviLauncherAnroid-Extra/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=sharath-5br2r/LeviLauncherAnroid-Extra" alt="Cộng tác viên" />
 </a>
 </div>
 
@@ -288,11 +288,11 @@ LeviLauncher Modder sẽ không thể thành hiện thực nếu không có sự
 
 <div align="center">
 
-[![GitHub Release](https://img.shields.io/github/v/release/sang765/LeviDroid-Modder?style=flat-square&color=blue)](https://github.com/sang765/LeviDroid-Modder/releases)
+[![GitHub Release](https://img.shields.io/github/v/release/sharath-5br2r/LeviLauncherAnroid-Extra?style=flat-square&color=blue)](https://github.com/sharath-5br2r/LeviLauncherAnroid-Extra/releases)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=flat-square)](https://www.apache.org/licenses/LICENSE-2.0)
-[![Issues](https://img.shields.io/github/issues/sang765/LeviDroid-Modder?style=flat-square&color=red)](https://github.com/sang765/LeviDroid-Modder/issues)
-[![Stars](https://img.shields.io/github/stars/sang765/LeviDroid-Modder?style=flat-square&color=yellow)](https://github.com/sang765/LeviDroid-Modder)
-[![Downloads](https://img.shields.io/github/downloads/sang765/LeviDroid-Modder/total.svg)](https://github.com/sang765/LeviDroid-Modder/releases)
+[![Issues](https://img.shields.io/github/issues/sharath-5br2r/LeviLauncherAnroid-Extra?style=flat-square&color=red)](https://github.com/sharath-5br2r/LeviLauncherAnroid-Extra/issues)
+[![Stars](https://img.shields.io/github/stars/sharath-5br2r/LeviLauncherAnroid-Extra?style=flat-square&color=yellow)](https://github.com/sharath-5br2r/LeviLauncherAnroid-Extra)
+[![Downloads](https://img.shields.io/github/downloads/sharath-5br2r/LeviLauncherAnroid-Extra/total.svg)](https://github.com/sharath-5br2r/LeviLauncherAnroid-Extra/releases)
 [![Android](https://img.shields.io/badge/Android-9.0%2B-green?style=flat-square&logo=android)](https://www.android.com/)
 
 **Made with ❤️ by [sang765](https://github.com/sang765)**

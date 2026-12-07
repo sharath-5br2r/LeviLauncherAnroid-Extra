@@ -1,5 +1,5 @@
 name: Launcher bug
-description: Report a problem in the LeviLauncher app (UI, version management, launching, accounts, worlds, settings, ...).
+description: Report a problem in LeviLauncherAndroid-Extra (UI, version management, launching, accounts, worlds, settings, ...).
 title: "[Launcher] "
 labels: ["bug", "launcher bug"]
 body:
@@ -10,7 +10,7 @@ body:
   - type: input
     id: launcher-version
     attributes:
-      label: LeviLauncher version
+      label: LeviLauncherAndroid-Extra version
       description: 'Shown on About screen / release name (e.g. v1.5.27-modder.86)'
       placeholder: "v1.5.27-modder.86"
     validations:
@@ -33,7 +33,7 @@ body:
       label: Steps to reproduce
       description: Minimal steps from a fresh install if possible.
       placeholder: |
-        1. Open LeviLauncher
+        1. Open LeviLauncherAndroid-Extra
         2. ...
         3. See error
     validations:

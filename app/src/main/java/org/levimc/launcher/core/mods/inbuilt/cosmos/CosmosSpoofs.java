@@ -35,12 +35,10 @@ public class CosmosSpoofs {
     private static final String APPEND_SUFFIX        = "_append.json";
 
     private final AssetManager mgr;
-    private final File customJsonsDir;
     private final File filesDir;
 
     public CosmosSpoofs(AssetManager mgr, File customJsonsDir) {
         this.mgr = mgr;
-        this.customJsonsDir = customJsonsDir;
         this.filesDir = customJsonsDir != null ? customJsonsDir.getParentFile() : null;
     }
 

@@ -724,7 +724,7 @@ public final class MsftAuthManager {
 
     public static HttpClient createHttpClient() {
         String version = TextUtils.isEmpty(BuildConfig.VERSION_NAME) ? "unknown" : BuildConfig.VERSION_NAME;
-        return MinecraftAuth.createHttpClient("LeviLauncherAndroid-Extra/" + version ).setReadTimeout(15000);
+        return MinecraftAuth.createHttpClient("LeviLauncherAndroid-Extra/" + version + " Android").setReadTimeout(15000);
     }
 
     private static String normalizeError(String error) {

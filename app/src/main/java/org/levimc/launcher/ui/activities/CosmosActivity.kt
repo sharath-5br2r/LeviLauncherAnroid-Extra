@@ -1,13 +1,13 @@
 package org.levimc.launcher.ui.activities
 
 import android.os.Bundle
+import android.text.Html
 import android.view.LayoutInflater
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import com.google.android.material.button.MaterialButton
 import org.levimc.launcher.R
-import android.text.Html
 
 class CosmosActivity : BaseActivity() {
 
@@ -29,15 +29,15 @@ class CosmosActivity : BaseActivity() {
         val git = org.levimc.launcher.core.mods.inbuilt.cosmos.CosmosResponsesGit(this)
 
         addButtonItem("Cosmos Database Update") {
-            Toast.makeText(this, "Checking for Cosmos Database update...", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Checking for Cosmos responses update...", Toast.LENGTH_SHORT).show()
             git.forceUpdate {
                 runOnUiThread {
                     updateChangelogUI(git)
                     val tagName = git.tagName
                     val msg = if (!tagName.isNullOrEmpty()) {
-                        "Cosmos Database is up to date ($tagName)!"
+                        "Cosmos responses up-to-date ($tagName)!"
                     } else {
-                        "Cosmos Database is up to date!"
+                        "Cosmos responses up-to-date!"
                     }
                     Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
                 }
