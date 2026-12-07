@@ -1244,6 +1244,19 @@ public class MainActivity extends BaseActivity {
         modsListContainer.addView(entry);
     }
 
+    private void addModNameEntry(String name) {
+        TextView tv = new TextView(this);
+        tv.setText(name);
+        tv.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 12);
+        tv.setTextColor(ContextCompat.getColor(this, R.color.on_surface));
+        tv.setFontFeatureSettings(null);
+        int verticalPadding = (int) (3 * getResources().getDisplayMetrics().density);
+        tv.setPadding(0, verticalPadding, 0, verticalPadding);
+        tv.setMaxLines(1);
+        tv.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        modsListContainer.addView(tv);
+    }
+
     private void setupNavBar() {
         setActiveNavTab(R.id.nav_tab_launch);
         findViewById(R.id.nav_tab_launch).setOnClickListener(v -> {});
