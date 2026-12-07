@@ -6,7 +6,6 @@ import android.content.SharedPreferences
 import androidx.preference.PreferenceManager
 import org.levimc.launcher.core.crash.CrashReporter
 import org.levimc.launcher.core.packages.PackageService
-import org.levimc.launcher.core.news.NewsNotificationHelper
 import org.levimc.launcher.settings.FeatureSettings
 import org.levimc.launcher.ui.dialogs.LogcatOverlayManager
 import org.levimc.launcher.util.PersonalizationManager
@@ -22,7 +21,6 @@ class LauncherApplication : Application() {
         if (processName.endsWith(":crash")) return
 
         PackageService.init(this)
-        NewsNotificationHelper.initialize(this)
         LogcatOverlayManager.init(this)
         PersonalizationManager.startWallpaperAccentTracking(this)
 

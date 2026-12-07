@@ -131,7 +131,7 @@ public class MainActivity extends BaseActivity {
         setupNavBar();
         setupManagersAndHandlers();
         if (!isInstanceShortcutIntent()) {
-            new GithubReleaseUpdater(this, "sharath-5br2r", "LeviLaunchroid-Extra", permissionResultLauncher).checkUpdateOnLaunch();
+            new GithubReleaseUpdater(this, "sharath-5br2r", "LeviLauncherAnroid-Extra", permissionResultLauncher).checkUpdateOnLaunch();
         }
         new CosmosResponsesGit(this).checkUpdateOnLaunch();
         showEulaIfNeeded();

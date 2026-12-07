@@ -8,7 +8,7 @@
 
 <resources>
     <!-- Common -->
-    <string name="app_name" translatable="false">LeviLauncher Modder</string>
+    <string name="app_name" translatable="false">LeviLauncherAndroid-Extra</string>
     <string name="minecraft" translatable="false">Minecraft</string>
     <string name="launch">Launch</string>
     <string name="beta_badge">Beta</string>
@@ -203,8 +203,8 @@
 
     <string name="error_no_browser">No browser available</string>
     <!-- License & Security -->
-    <string name="eula_title">LeviLauncher Modder License Agreement</string>
-    <string name="eula_message"><b>Welcome to LeviLauncher Modder</b>\n\nBy using this software you agree to:\n\n• This is an <b>unofficial</b> Minecraft launcher\n• You must own a <b>licensed</b> copy of Minecraft\n• Any form of piracy or cheating is prohibited\n• Mods/resource packs are used at your own risk\n• Not affiliated with Mojang/Microsoft\n\nContinued use constitutes agreement</string>
+    <string name="eula_title">LeviLauncherAndroid-Extra License Agreement</string>
+    <string name="eula_message"><b>Welcome to LeviLauncherAndroid-Extra</b>\n\nBy using this software you agree to:\n\n• This is an <b>unofficial</b> Minecraft launcher\n• You must own a <b>licensed</b> copy of Minecraft\n• Any form of piracy or cheating is prohibited\n• Mods/resource packs are used at your own risk\n• Not affiliated with Mojang/Microsoft\n\nContinued use constitutes agreement</string>
     <string name="eula_agree">Accept</string>
     <string name="eula_exit">Decline</string>
 
@@ -555,8 +555,8 @@
     <string name="external_mods_open_link">Open Link</string>
     <string name="external_mods_external_dialog_title">External Download</string>
     <string name="external_mods_ad_dialog_title">Ad-Supported Download</string>
-    <string name="external_mods_external_dialog_message">%1$s uses a download page outside LeviLauncher Modder.\n\n1. Tap Open Link and download the .levipack or .so file.\n2. Return to LeviLauncher Modder and open Mods.\n3. Tap Scan.\n4. Tap Add next to the mod you want to import.\n\nScan checks only the main Downloads folder. Move the file there if your browser saved it somewhere else.</string>
-    <string name="external_mods_ad_dialog_message">%1$s uses an ad-supported download page chosen by its developer. LeviLauncher Modder does not control that page or its ads.\n\n1. Tap Open Link and download the .levipack or .so file.\n2. Return to LeviLauncher Modder and open Mods.\n3. Tap Scan.\n4. Tap Add next to the mod you want to import.\n\nScan checks only the main Downloads folder. Only download the mod file; do not install unrelated apps or allow notifications.</string>
+    <string name="external_mods_external_dialog_message">%1$s uses a download page outside LeviLauncherAndroid-Extra.\n\n1. Tap Open Link and download the .levipack or .so file.\n2. Return to LeviLauncherAndroid-Extra and open Mods.\n3. Tap Scan.\n4. Tap Add next to the mod you want to import.\n\nScan checks only the main Downloads folder. Move the file there if your browser saved it somewhere else.</string>
+    <string name="external_mods_ad_dialog_message">%1$s uses an ad-supported download page chosen by its developer. LeviLauncherAndroid-Extra does not control that page or its ads.\n\n1. Tap Open Link and download the .levipack or .so file.\n2. Return to LeviLauncherAndroid-Extra and open Mods.\n3. Tap Scan.\n4. Tap Add next to the mod you want to import.\n\nScan checks only the main Downloads folder. Only download the mod file; do not install unrelated apps or allow notifications.</string>
     <string name="external_mods_by_author">by %1$s</string>
     <string name="external_mods_version">Mod %1$s</string>
     <string name="external_mods_minecraft_versions">Minecraft %1$s</string>
@@ -777,9 +777,9 @@
     <string name="ms_device_code_login_desc">Open a private browser session with the device code already filled in.</string>
     <string name="ms_webview_login">Open embedded sign-in</string>
     <string name="ms_webview_option_title">Embedded WebView</string>
-    <string name="ms_webview_login_desc">Sign in without leaving LeviLauncher Modder. Use this when the browser flow is unavailable.</string>
+    <string name="ms_webview_login_desc">Sign in without leaving LeviLauncherAndroid-Extra. Use this when the browser flow is unavailable.</string>
     <string name="ms_device_code_title">Sign in with Device Code</string>
-    <string name="ms_device_code_instructions">Open Microsoft’s device sign-in page, enter this code, then approve access. LeviLauncher Modder will finish automatically.</string>
+    <string name="ms_device_code_instructions">Open Microsoft’s device sign-in page, enter this code, then approve access. LeviLauncherAndroid-Extra will finish automatically.</string>
     <string name="ms_device_code_label">Microsoft device code</string>
     <string name="ms_device_code_requesting">Requesting a secure code…</string>
     <string name="ms_device_code_waiting_code">--------</string>
@@ -793,7 +793,7 @@
     <string name="ms_device_code_copied">Code copied</string>
     <string name="ms_device_code_open_browser">Open Microsoft sign-in</string>
     <string name="ms_device_code_step_title">Complete sign-in in your browser</string>
-    <string name="ms_device_code_browser_note">LeviLauncher Modder opens your default browser in a private session, fills the code automatically, and requests a fresh Microsoft sign-in.</string>
+    <string name="ms_device_code_browser_note">LeviLauncherAndroid-Extra opens your default browser in a private session, fills the code automatically, and requests a fresh Microsoft sign-in.</string>
     <string name="ms_choose_other_method">Other method</string>
     <string name="ms_no_browser">No browser is available on this device.</string>
     <string name="ms_default_browser_no_private_mode">Your default browser does not support private sign-in. Update it or use WebView login.</string>
@@ -806,7 +806,7 @@
     <string name="ms_active_badge">Active</string>
     <string name="ms_account_subtitle_format">User ID: %1$s • Updated: %2$s</string>
     <string name="xbox_avatar">Xbox avatar</string>
-    <string name="launcher_managed_mc_login">Sign in to Minecraft with LeviLauncher Modder</string>
+    <string name="launcher_managed_mc_login">Sign in to Minecraft with LeviLauncherAndroid-Extra</string>
     <string name="storage_root">Storage location</string>
     <string name="storage_root_dialog_message">Android/media is scanned by the system media scanner, which can slow the game down. Android/data and internal storage are not scanned. Data stored in internal storage is deleted when the app is uninstalled.</string>
     <string name="storage_root_mode_media">Media folder (default)</string>
@@ -828,7 +828,7 @@
     <string name="disable_launcher_login_and_continue">Close</string>
 
     <string name="ms_feature_disabled_title">Feature Disabled</string>
-    <string name="ms_feature_disabled_desc">Please enable \'Sign in to Minecraft with LeviLauncher Modder\' in Settings to manage Microsoft accounts.</string>
+    <string name="ms_feature_disabled_desc">Please enable \'Sign in to Minecraft with LeviLauncherAndroid-Extra\' in Settings to manage Microsoft accounts.</string>
     <string name="ms_activated">Activated</string>
     <string name="ms_test_account">Check</string>
     <string name="ms_test_account_running">Checking account session…</string>
@@ -1136,11 +1136,11 @@
     <string name="vanilla_prefix">Vanilla %s</string>
 
     <string name="about_page_title">About</string>
-    <string name="about_subtitle">LeviLauncher Modder — A Modern Minecraft Bedrock Launcher</string>
+    <string name="about_subtitle">LeviLauncherAndroid-Extra — A Modern Minecraft Bedrock Launcher</string>
     <string name="about_authors_title">👥 Authors &amp; Maintainers</string>
     <string name="about_author_name">DreamGuXiang</string>
     <string name="about_author_badge">Author</string>
-    <string name="about_author_role">LeviLauncher Modder Authors</string>
+    <string name="about_author_role">LeviLauncherAndroid-Extra Authors</string>
     <string name="about_modder_name">sang765</string>
     <string name="about_modder_badge">Modder</string>
     <string name="about_modder_role">Modder Version by sang765</string>
@@ -1150,17 +1150,17 @@
     <string name="about_afdian">Afdian</string>
     <string name="about_patreon">Patreon</string>
     <string name="about_source_title">Source Code &amp; Open Source</string>
-    <string name="about_github_repo">GitHub · LeviLauncher Modder</string>
+    <string name="about_github_repo">GitHub · LeviLauncherAndroid-Extra</string>
     <string name="about_github_org">sang765</string>
     <string name="about_license_note">See LICENSE in the repository for license details.</string>
     <string name="about_contribute_title">Contribute</string>
-    <string name="about_contribute_desc">Contributions via Issues or Pull Requests are welcome to improve LeviLauncher Modder.</string>
+    <string name="about_contribute_desc">Contributions via Issues or Pull Requests are welcome to improve LeviLauncherAndroid-Extra.</string>
     <string name="about_issues">Issue</string>
     <string name="about_star_fork">Star / Fork</string>
 
     <string-array name="launcher_tips">
         <item>Settings lets you adjust theme, color, background, and other appearance options to match your setup.</item>
-        <item>LeviLauncher Modder is open source. Use GitHub issues to report launcher problems or suggest improvements.</item>
+        <item>LeviLauncherAndroid-Extra is open source. Use GitHub issues to report launcher problems or suggest improvements.</item>
         <item>Use the version dropdown to switch the current instance quickly.</item>
         <item>Do people actually read these?</item>
         <item>You can drag mods to reorder their load priority.</item>
@@ -1346,18 +1346,6 @@
     <string name="abi_warning_message">You are using an arm64-v8a device. Running the armeabi-v7a build of %1$s may be unstable. Do you want to get the arm64-v8a build of %1$s instead?</string>
     <string name="abi_warning_download">Download arm64-v8a build</string>
     <string name="abi_warning_stay">I\'m not scared</string>
-    <string name="news_title">Launcher news</string>
-    <string name="news_subtitle">Updates, announcements, and important notices from the LeviLauncher Modder team.</string>
-    <string name="news_enable_notifications">Enable notifications</string>
-    <string name="news_refresh">Refresh news</string>
-    <string name="news_empty">No news has been published yet.</string>
-    <string name="news_read_more">Read more</string>
-    <string name="news_important">Important</string>
-    <string name="news_refreshed">News updated</string>
-    <string name="news_refresh_failed">Could not refresh. Showing saved news.</string>
-    <string name="news_unread_description">Launcher news, %1$d unread</string>
-    <string name="news_notification_channel">Launcher news</string>
-    <string name="news_notification_channel_description">New LeviLauncher announcements and important notices</string>
 
     <!-- Memory Overlay -->
     <string name="memory_overlay_config_title">Configure Overlay Button</string>
@@ -1489,7 +1477,7 @@
     <string name="mod_impact_disabled_toast">Flagged mods disabled</string>
     <string name="tag_patch">Minecraft Patch</string>
     <string name="patch_warning_title">Warning before playing</string>
-    <string name="patch_warning_message">Minecraft Patch builds usually come with fixes and patches already applied, so running mods on top of them can be less stable than on a normal Minecraft build — or even crash the game. Think twice before combining Minecraft Patch with your LeviLauncher mods.</string>
+    <string name="patch_warning_message">Minecraft Patch builds usually come with fixes and patches already applied, so running mods on top of them can be less stable than on a normal Minecraft build — or even crash the game. Think twice before combining Minecraft Patch with your LeviLauncherAndroid-Extra mods.</string>
     <string name="patch_warning_dont_show">Do not show this warning again</string>
     <string name="patch_warning_ack">Got it</string>
     <string name="nav_bar_position_title">Navigation bar position</string>

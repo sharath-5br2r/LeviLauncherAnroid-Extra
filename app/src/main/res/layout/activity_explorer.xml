@@ -84,7 +84,7 @@
             android:layout_height="40dp"
             android:contentDescription="@string/explorer_refresh"
             android:tooltipText="@string/explorer_refresh"
-            app:icon="@drawable/ic_news_refresh"
+            app:icon="@drawable/ic_ui_refresh"
             app:iconSize="18dp" />
 
         <TextView

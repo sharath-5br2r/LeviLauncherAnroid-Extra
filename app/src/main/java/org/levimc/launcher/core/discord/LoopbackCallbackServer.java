@@ -90,9 +90,9 @@ public final class LoopbackCallbackServer {
             errorDescription = params.get("error_description");
             callbackHit = true;
             if (error == null && code != null) {
-                respond(socket, "HTTP/1.1 200 OK", "<html><body><h3>Discord linked</h3><p>You can close this tab and return to LeviLauncher.</p></body></html>");
+                respond(socket, "HTTP/1.1 200 OK", "<html><body><h3>Discord linked</h3><p>You can close this tab and return to LeviLauncherAndroid-Extra.</p></body></html>");
             } else {
-                respond(socket, "HTTP/1.1 400 Bad Request", "<html><body><h3>Discord login failed</h3><p>Return to LeviLauncher and try again.</p></body></html>");
+                respond(socket, "HTTP/1.1 400 Bad Request", "<html><body><h3>Discord login failed</h3><p>Return to LeviLauncherAndroid-Extra and try again.</p></body></html>");
             }
         } catch (Exception e) {
             Log.w(TAG, "Callback connection failed", e);

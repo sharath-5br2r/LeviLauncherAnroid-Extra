@@ -29,8 +29,6 @@ public class CosmosSpoofs {
     private static final String PLAYFAB_ENDPOINT = "https://20ca2.playfabapi.com/Catalog/GetPublishedItem";
     private static final String PLAYFAB_SEARCH_ENDPOINT  = "https://20ca2.playfabapi.com/Catalog/Search";
     private static final String ENTITLEMENT_INVENTORY_ENDPOINT = "https://entitlements.mktpl.minecraft-services.net/api/v1.0/player/inventory?includeReceipt=true";
-    private static final String SESSION_START_ENDPOINT  = "https://messaging.mktpl.minecraft-services.net/api/v1.0/session/start";
-    private static final String MESSAGES_EVENT_ENDPOINT = "https://messaging.mktpl.minecraft-services.net/api/v1.0/messages/event";
     private static final String DRESSING_ROOM_PROFILE_ENDPOINT = "https://store.mktpl.minecraft-services.net/api/v2.0/layout/pages/DressingRoom_PersonaProfile";
     private static final String PROFILE_PERSONA_APPEND_PATH = "cosmos/MainPages/DressingRoom_PersonaProfile_Persona_append.json";
     private static final String PROFILE_SKINS_APPEND_PATH = "cosmos/MainPages/DressingRoom_PersonaProfile_Skins_append.json";
@@ -46,15 +44,11 @@ public class CosmosSpoofs {
         this.filesDir = customJsonsDir != null ? customJsonsDir.getParentFile() : null;
     }
 
-    public void register(boolean newsEnabled) {
+    public void register() {
         registerStaticRules();
         registerPlayfabItems();
         registerPlayfabSearch();
         registerEntitlementInventory();
-        registerNewsProvider();
-        if (newsEnabled) {
-            registerNewsRules();
-        }
         registerDressingRoomProfileRule();
     }
 
@@ -63,127 +57,6 @@ public class CosmosSpoofs {
                 DRESSING_ROOM_PROFILE_ENDPOINT,
                 new SpoofInterceptor.DressingRoomPersonaProfileRule(PROFILE_PERSONA_APPEND_PATH, PROFILE_SKINS_APPEND_PATH)
         );
-    }
-
-    // news
-    private void registerNewsRules() {
-        SpoofInterceptor.addRule(SESSION_START_ENDPOINT, new SpoofInterceptor.SessionStartNewsRule());
-        SpoofInterceptor.addRule(MESSAGES_EVENT_ENDPOINT, new SpoofInterceptor.MessagesEventNewsRule());
-    }
-
-    private void registerNewsProvider() {
-        SpoofInterceptor.setNewsProvider(new SpoofInterceptor.NewsProvider() {
-            @Override
-            public void onSessionStart(AssetManager assets) {
-                NewsManager.retrieveNewsHistory();
-                NewsManager.retrieveCurrentNews(assets);
-                if (NewsManager.isSendToNewsAnnouncement())
-                    NewsManager.queueLoginAnnouncementIfNew(customJsonsDir);
-            }
-
-            @Override
-            public void onMessagesEvent(String requestBody) {
-                NewsManager.interpretNewsEvent(requestBody);
-            }
-
-            @Override
-            public String appendNews(String responseBody) {
-                if (responseBody == null || responseBody.trim().isEmpty()) {
-                    Log.d("NewsProvider", "Skipping news append: response body is empty.");
-                    return responseBody;
-                }
-
-                String trimmed = responseBody.trim();
-                if (!trimmed.startsWith("{") && !trimmed.startsWith("[")) {
-                    Log.d("NewsProvider", "Skipping news append: response does not look like JSON. Starts with: "
-                            + truncateTo80(trimmed));
-                    return responseBody;
-                }
-
-                try {
-                    JSONObject root = new JSONObject(responseBody);
-
-                    JSONObject result = root.optJSONObject("result");
-                    JSONArray announcementArray = result != null
-                            ? result.optJSONArray("messages")
-                            : null;
-                    JSONObject inboxSummary = result != null
-                            ? result.optJSONObject("inboxSummary")
-                            : null;
-                    JSONArray inboxArray = inboxSummary != null
-                            ? inboxSummary.optJSONArray("categories")
-                            : null;
-
-                    // Overwrite any existing official Minecraft LoginAnnouncement with our own
-                    boolean loginAnnouncementExisted = false;
-                    if (announcementArray != null) {
-                        for (int i = announcementArray.length() - 1; i >= 0; i--) {
-                            JSONObject msg = announcementArray.optJSONObject(i);
-                            if (msg != null && "LoginAnnouncement".equals(msg.optString("surface"))) {
-                                loginAnnouncementExisted = true;
-                                announcementArray.remove(i);
-                            }
-                        }
-                    }
-
-                    if (NewsManager.isCurrentNewsNew()) {
-                        // Append login announcement banner
-                        if (NewsManager.isSendToNewsAnnouncement() && announcementArray != null) {
-                            try {
-                                String bannerRaw = readFile(new File(customJsonsDir, "CurrentLoginAnnouncement.json"));
-                                announcementArray.put(new JSONObject(bannerRaw));
-                            } catch (IOException e) {
-                                Log.w("NewsProvider", "Could not read CurrentLoginAnnouncement.json", e);
-                            }
-                        }
-
-                        if (NewsManager.isSendToNewsInbox())
-                            NewsManager.addNewsToHistory();
-
-                        NewsManager.markCurrentNewsAsSeen();
-                    }
-
-                    if (loginAnnouncementExisted) {
-                        Log.d("NewsProvider", "Overwrote existing official Minecraft LoginAnnouncement with custom news data.");
-                    }
-
-                    // Always prepend Cosmos inbox into categories
-                    if (inboxArray != null) {
-                        try {
-                            String inboxRaw = readFile(NewsManager.getNewsHistoryFile());
-                            JSONObject inboxJson = new JSONObject(inboxRaw);
-
-                            // build new array with cosmos inbox first
-                            JSONArray updatedInbox = new JSONArray();
-                            updatedInbox.put(inboxJson);
-                            for (int i = 0; i < inboxArray.length(); i++)
-                                updatedInbox.put(inboxArray.get(i));
-
-                            inboxSummary.put("categories", updatedInbox);
-                        } catch (IOException e) {
-                            Log.w("NewsProvider", "Could not read News.json for inbox append", e);
-                        }
-                    }
-
-                    String updated = root.toString();
-                    return updated.isEmpty() ? responseBody : updated;
-
-                } catch (JSONException e) {
-                    Log.e("NewsProvider", "Skipping news append: JSON parse error. Starts with: "
-                            + truncateTo80(trimmed)
-                            + " Error: " + e.getMessage());
-                    return responseBody;
-                }
-            }
-
-            private String truncateTo80(String text) {
-                return text.substring(0, Math.min(80, text.length()));
-            }
-
-            private String readFile(File file) throws IOException {
-                return new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
-            }
-        });
     }
 
     // Static + Append rules (MainResponses.json)

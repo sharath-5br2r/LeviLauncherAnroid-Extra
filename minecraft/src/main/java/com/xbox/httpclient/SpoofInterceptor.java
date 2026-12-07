@@ -30,7 +30,6 @@ public class SpoofInterceptor implements Interceptor {
     public static final SpoofInterceptor INSTANCE = new SpoofInterceptor();
     private static final Map<String, List<SpoofRule>> ruleMap = new ConcurrentHashMap<>();
     private static AssetManager assetManager;
-    private static NewsProvider newsProvider;
     private static java.io.File filesDir;
 
     public static void setAssetManager(AssetManager mgr) {
@@ -41,22 +40,12 @@ public class SpoofInterceptor implements Interceptor {
         filesDir = dir;
     }
 
-    public static void setNewsProvider(NewsProvider provider) {
-        newsProvider = provider;
-    }
-
     public static void addRule(String url, SpoofRule rule) {
         ruleMap.computeIfAbsent(url, k -> new CopyOnWriteArrayList<>()).add(rule);
     }
 
     public static void clearRules() {
         ruleMap.clear();
-    }
-
-    public interface NewsProvider {
-        String appendNews(String responseBody);
-        void onSessionStart(AssetManager assets);
-        void onMessagesEvent(String requestBody);
     }
 
     @NonNull
@@ -246,48 +235,6 @@ public class SpoofInterceptor implements Interceptor {
         public boolean matches(Request r, String b) { return true; }
     }
 
-
-    public static class SessionStartNewsRule implements SpoofRule {
-        @Override public boolean matches(Request r, String b) { return true; }
-
-        @Override
-        public Response handle(Chain chain, Request request, String body, AssetManager assets) throws IOException {
-            Response realResponse = chain.proceed(request);
-
-            if (newsProvider == null)
-                return realResponse;
-
-            String responseBody = realResponse.body().string();
-
-            try {
-                newsProvider.onSessionStart(assets);
-                responseBody = newsProvider.appendNews(responseBody);
-            } catch (Exception e) {
-                android.util.Log.e("mchook", "[SessionStartNewsRule] Error: "
-                        + android.util.Log.getStackTraceString(e));
-            }
-
-            return buildJsonResponse(request, responseBody);
-        }
-    }
-
-    public static class MessagesEventNewsRule implements SpoofRule {
-        @Override public boolean requiresRequestBody() { return true; }
-        @Override public boolean matches(Request r, String b) { return true; }
-
-        @Override
-        public Response handle(Chain chain, Request request, String body, AssetManager assets) throws IOException {
-            if (newsProvider != null && body != null) {
-                try {
-                    newsProvider.onMessagesEvent(body);
-                } catch (Exception e) {
-                    android.util.Log.e("mchook", "[MessagesEventNewsRule] Error: "
-                            + android.util.Log.getStackTraceString(e));
-                }
-            }
-            return chain.proceed(request);
-        }
-    }
 
     public static class PersonaMenuAppendRule implements SpoofRule {
         private final String dropdownAppendPath;

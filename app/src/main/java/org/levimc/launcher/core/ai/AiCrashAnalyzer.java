@@ -38,11 +38,11 @@ public final class AiCrashAnalyzer {
     private static final MediaType JSON = MediaType.parse("application/json; charset=utf-8");
 
     private static final String PROMPT_TEMPLATE =
-            "LeviLauncher Modder is an open-source launcher for Minecraft Bedrock Edition on Android, "
+            "LeviLauncherAndroid-Extra is an open-source launcher for Minecraft Bedrock Edition on Android, "
                     + "a fork of LeviLaunchroid (LiteLDev). The game runs in the same process as the launcher; "
                     + "the launcher supports installing mods (.levipack / mod APKs); crashes are captured by "
                     + "xCrash and by the engine's own dump files.\n"
-                    + "Launcher source code: https://github.com/sang765/LeviDroid-Modder\n"
+                    + "Launcher source code: https://github.com/sharath-5br2r/LeviLauncherAnroid-Extra\n"
                     + "Enabled mods:\n{mods}\n"
                     + "Analyze the crash log below: the most likely cause, the specific culprit "
                     + "(mod/library if any), and suggested fixes. Be concise and structured.\n"

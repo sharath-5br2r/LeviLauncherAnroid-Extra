@@ -31,13 +31,13 @@ public class AboutActivity extends BaseActivity {
     private static final String AVATAR_URL = "https://avatars.githubusercontent.com/u/62042544?v=4";
     private static final String URL_AFDIAN = "https://afdian.com/a/DreamGuXiang";
     private static final String URL_PATREON = "https://www.patreon.com/c/DreamGuXiang";
-    private static final String URL_REPO = "https://github.com/sang765/LeviDroid-Modder";
+    private static final String URL_REPO = "https://github.com/sharath-5br2r/LeviLauncherAnroid-Extra";
     private static final String URL_ORG = "https://github.com/sang765";
-    private static final String URL_ISSUES = "https://github.com/sang765/LeviDroid-Modder/issues";
+    private static final String URL_ISSUES = "https://github.com/sharath-5br2r/LeviLauncherAnroid-Extra/issues";
     private static final String MAINTAINER_AVATAR_URL = "https://yt3.googleusercontent.com/ft4khqXZ_fQn-DbSLg91kQy3_JUQ_73rbg18nOcmMtunX5bq25jzrThWQAk9YsFkTKFesUL7sg8=s160-c-k-c0x00ffffff-no-rj";
     private static final String MODDER_AVATAR_URL = "https://avatars.githubusercontent.com/sang765";
     private static final String URL_YOUTUBE = "https://www.youtube.com/c/mrpokeg";
-    private static final String URL_CONTRIBUTORS = "https://api.github.com/repos/sang765/LeviDroid-Modder/contributors";
+    private static final String URL_CONTRIBUTORS = "https://api.github.com/repos/sharath-5br2r/LeviLauncherAnroid-Extra/contributors";
 
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private final OkHttpClient client = new OkHttpClient();

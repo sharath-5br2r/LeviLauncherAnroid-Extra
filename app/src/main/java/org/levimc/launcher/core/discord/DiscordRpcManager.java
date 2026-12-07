@@ -53,8 +53,8 @@ public final class DiscordRpcManager {
 
     private static final String TAG = "DiscordRpc";
     private static final String STATUS = "online";
-    private static final String LAUNCHER_NAME = "LeviLauncher Modder";
-    private static final String LAUNCHER_URL = "https://github.com/sang765/LeviDroid-Modder";
+    private static final String LAUNCHER_NAME = "LeviLauncherAndroid-Extra";
+    private static final String LAUNCHER_URL = "https://github.com/sharath-5br2r/LeviLauncherAnroid-Extra";
     private static final String LAUNCHER_LOGO_URL = "https://avatars.githubusercontent.com/u/78095377?s=200&v=4";
     private static final String GAME_NAME = "Minecraft: Bedrock Edition";
     private static final String GAME_ASSET_KEY = "logo";
@@ -307,7 +307,7 @@ public final class DiscordRpcManager {
         payload.setLargeImage(resolveLogoAsset());
         payload.setLargeText(LAUNCHER_NAME);
         payload.setStartTimestamp(sessionStartAt);
-        payload.addButton("Get LeviLauncher", LAUNCHER_URL);
+        payload.addButton("Get LeviLauncherAndroid-Extra", LAUNCHER_URL);
         return payload;
     }
 
@@ -381,7 +381,7 @@ public final class DiscordRpcManager {
         } else {
             payload.setDetails(GAME_NAME);
         }
-        payload.addButton("Get LeviLauncher", LAUNCHER_URL);
+        payload.addButton("Get LeviLauncherAndroid-Extra", LAUNCHER_URL);
         return payload;
     }
 

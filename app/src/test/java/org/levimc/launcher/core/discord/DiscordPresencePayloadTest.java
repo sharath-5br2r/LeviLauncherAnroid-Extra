@@ -17,7 +17,7 @@ public class DiscordPresencePayloadTest {
     public void activityMapContainsGatewayFields() {
         PresencePayload payload = new PresencePayload("app-1");
         payload.setSessionId("session-1");
-        payload.setName("LeviLauncher Modder");
+        payload.setName("LeviLauncherAndroid-Extra");
         payload.setDetails("Browsing homepage");
         payload.setStartTimestamp(1700000000000L);
         payload.setLargeImage("large-asset");
@@ -25,7 +25,7 @@ public class DiscordPresencePayloadTest {
 
         Map<String, Object> activity = payload.toActivityMap();
 
-        assertEquals("LeviLauncher Modder", activity.get("name"));
+        assertEquals("LeviLauncherAndroid-Extra", activity.get("name"));
         assertEquals(0, activity.get("type"));
         assertEquals("app-1", activity.get("application_id"));
         assertEquals("session-1", activity.get("session_id"));

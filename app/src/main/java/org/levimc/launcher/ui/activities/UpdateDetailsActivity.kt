@@ -69,8 +69,8 @@ import java.io.File
 class UpdateDetailsActivity : ComponentActivity() {
 
     companion object {
-        private const val OWNER = "sang765"
-        private const val REPO = "LeviDroid-Modder"
+        private const val OWNER = "sharath-5br2r"
+        private const val REPO = "LeviLauncherAnroid-Extra"
         private const val EXTRA_ASK_DIALOG = "ask_dialog"
         private const val EXTRA_RELEASE_TITLE = "release_title"
         private const val EXTRA_URL = "url"
