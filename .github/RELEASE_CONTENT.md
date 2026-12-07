@@ -1,10 +1,4 @@
-# GitHub release notes and launcher news
-
-## Prepare a launcher release
-
-The release workflow asks GitHub to generate release notes from the commits and pull requests since the previous release. The app fetches the latest release description from the GitHub Releases API for its “What’s new” dialog; no changelog file is bundled.
-
-The version is written only in the Git tag. `app/build.gradle` turns the most recent `v...` tag into `BuildConfig.VERSION_NAME`.
+# Launcher news
 
 ## Publish launcher news
 

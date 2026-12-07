@@ -977,10 +977,6 @@
     <string name="mod_config_hotbar_slot_enabled">Afficher l’emplacement %1$d de la barre rapide</string>
     <string name="mod_config_hotbar_slot_size">Taille de l’emplacement %1$d de la barre rapide (dp)</string>
     <string name="mod_config_hotbar_slot_opacity">Opacité de l’emplacement %1$d de la barre rapide</string>
-    <!-- Changelog & News -->
-    <string name="changelog_title">Nouveautés</string>
-    <string name="changelog_version">LeviLauncher Modder %1$s</string>
-    <string name="changelog_continue">Continuer</string>
     <string name="news_title">Actualités du lanceur</string>
     <string name="news_subtitle">Mises à jour, annonces et avis importants de l’équipe LeviLauncher Modder.</string>
     <string name="news_enable_notifications">Activer les notifications</string>

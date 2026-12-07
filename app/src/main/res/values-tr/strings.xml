@@ -977,10 +977,6 @@
     <string name="mod_config_hotbar_slot_enabled">Hotbar yuvası %1$d’yi göster</string>
     <string name="mod_config_hotbar_slot_size">Hotbar yuvası %1$d boyutu (dp)</string>
     <string name="mod_config_hotbar_slot_opacity">Hotbar yuvası %1$d opaklığı</string>
-    <!-- Changelog & News -->
-    <string name="changelog_title">Yenilikler</string>
-    <string name="changelog_version">LeviLauncher Modder %1$s</string>
-    <string name="changelog_continue">Devam Et</string>
     <string name="news_title">Başlatıcı haberleri</string>
     <string name="news_subtitle">LeviLauncher Modder ekibinden güncellemeler, duyurular ve önemli bildirimler.</string>
     <string name="news_enable_notifications">Bildirimleri etkinleştir</string>

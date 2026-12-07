@@ -73,21 +73,6 @@
     <init>();
 }
 
--keep class org.levimc.launcher.core.news.ChangelogManager$Changelog {
-    !static !transient <fields>;
-    <init>();
-}
-
--keep class org.levimc.launcher.core.news.ChangelogManager$Section {
-    !static !transient <fields>;
-    <init>();
-}
-
--keep class org.levimc.launcher.core.news.ChangelogManager$Item {
-    !static !transient <fields>;
-    <init>();
-}
-
 -dontwarn java.awt.**
 -dontwarn javafx.**
 -dontwarn javax.swing.**

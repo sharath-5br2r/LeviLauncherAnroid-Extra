@@ -357,27 +357,6 @@ jobs:
           name: levilaunchroid-extra-v${{ needs.check.outputs.version_name }}-all
           path: levilaunchroid-extra-v${{ needs.check.outputs.version_name }}-all.apk
 
-      - name: Generate Release Notes
-        run: |
-          set -euo pipefail
-          TAG="${{ needs.check.outputs.release_tag }}"
-          VER="${{ needs.check.outputs.version_name }}"
-          UPSTREAM="${{ needs.check.outputs.upstream_tag }}"
-          REPO="${{ github.repository }}"
-
-          gh api --method POST "repos/$REPO/releases/generate-notes" \
-            -f tag_name="$TAG" \
-            -f target_commitish="$GITHUB_SHA" \
-            --jq .body > release_notes.md
-          echo "" >> release_notes.md
-          echo "### Custom Build Info" >> release_notes.md
-          echo "Built against upstream release \`$UPSTREAM\`." >> release_notes.md
-          echo "Custom version: \`$VER\`" >> release_notes.md
-          echo "" >> release_notes.md
-          echo "**Full Changelog**: https://github.com/${REPO}/compare/${TAG}...${TAG}" >> release_notes.md
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
       - name: Generate build.json
         run: |
           set -euo pipefail
@@ -388,7 +367,6 @@ jobs:
           apk = "levilaunchroid-extra-v${{ needs.check.outputs.version_name }}-all.apk"
           if os.path.exists(apk):
               filename = os.path.basename(apk)
-              changelog = open("release_notes.md").read() if os.path.exists("release_notes.md") else ""
               applied_patches = [
                   "Removed Google Play store verification requirement",
                   "Removed package name lock (imported MC APKs not limited to com.mojang.minecraftpe)",
@@ -448,7 +426,6 @@ jobs:
                   "os": "android",
                   "isVanilla": False,
                   "patches": "levilaunchroid-extra",
-                  "changelog": changelog,
                   "assets": [asset_obj]
               }
 
@@ -473,7 +450,6 @@ jobs:
           files: |
             levilaunchroid-extra-v${{ needs.check.outputs.version_name }}-all.apk
             build.json
-          body_path: release_notes.md
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

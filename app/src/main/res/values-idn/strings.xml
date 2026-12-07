@@ -1057,10 +1057,6 @@
     <string name="mod_config_hotbar_slot_enabled">Tampilkan slot hotbar %1$d</string>
     <string name="mod_config_hotbar_slot_size">Ukuran slot hotbar %1$d (dp)</string>
     <string name="mod_config_hotbar_slot_opacity">Opasitas slot hotbar %1$d</string>
-    <!-- Changelog & News -->
-    <string name="changelog_title">Yang baru</string>
-    <string name="changelog_version">LeviLauncher %1$s</string>
-    <string name="changelog_continue">Lanjutkan</string>
     <string name="news_title">Berita launcher</string>
     <string name="news_subtitle">Pembaruan, pengumuman, dan pemberitahuan penting dari tim LeviLauncher.</string>
     <string name="news_enable_notifications">Aktifkan notifikasi</string>

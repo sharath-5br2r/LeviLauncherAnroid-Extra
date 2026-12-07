@@ -7,8 +7,6 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
-import android.text.method.LinkMovementMethod
-import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -20,7 +18,6 @@ import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -30,9 +27,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.systemBarsPadding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -55,27 +51,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.viewinterop.AndroidView
-import io.noties.markwon.Markwon
 import org.levimc.launcher.R
-import org.levimc.launcher.ui.GithubAlertsPlugin
 import org.levimc.launcher.util.GithubReleaseUpdater
 import org.levimc.launcher.util.PersonalizationManager
 import org.levimc.launcher.util.PermissionsHandler
-import org.levimc.launcher.util.TextTranslator
 import java.io.File
-import java.util.Locale
 
 class UpdateDetailsActivity : ComponentActivity() {
 
@@ -84,17 +73,15 @@ class UpdateDetailsActivity : ComponentActivity() {
         private const val REPO = "LeviDroid-Modder"
         private const val EXTRA_ASK_DIALOG = "ask_dialog"
         private const val EXTRA_RELEASE_TITLE = "release_title"
-        private const val EXTRA_NOTES = "notes"
         private const val EXTRA_URL = "url"
         private const val EXTRA_APK_SIZE = "apk_size"
 
         @JvmStatic
-        fun start(context: Context, releaseTitle: String, releaseNotes: String,
+        fun start(context: Context, releaseTitle: String,
                   downloadUrl: String, apkSize: Long, showAskDialog: Boolean) {
             val intent = Intent(context, UpdateDetailsActivity::class.java)
                 .putExtra(EXTRA_ASK_DIALOG, showAskDialog)
                 .putExtra(EXTRA_RELEASE_TITLE, releaseTitle)
-                .putExtra(EXTRA_NOTES, releaseNotes)
                 .putExtra(EXTRA_URL, downloadUrl)
                 .putExtra(EXTRA_APK_SIZE, apkSize)
             if (context !is Activity) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -104,19 +91,13 @@ class UpdateDetailsActivity : ComponentActivity() {
 
     private val misans = FontFamily.Default
     private lateinit var updater: GithubReleaseUpdater
-    private lateinit var markwon: Markwon
     private lateinit var notificationPermissionLauncher: ActivityResultLauncher<String>
     private var permissionResultLauncher: ActivityResultLauncher<Intent>? = null
 
     private var apkUrl = ""
     private var apkSize = -1L
     private var releaseTitle = ""
-    private var originalNotes = ""
-    private var translatedNotes: String? = null
     private val showDetails = mutableStateOf(false)
-    private val note = mutableStateOf("")
-    private val translating = mutableStateOf(false)
-    private val showingTranslation = mutableStateOf(false)
     private val downloading = mutableStateOf(false)
     private val downloadDone = mutableStateOf(false)
     private val downloaded = mutableLongStateOf(0L)
@@ -131,10 +112,7 @@ class UpdateDetailsActivity : ComponentActivity() {
             ActivityResultContracts.RequestPermission()
         ) { enqueueDownload() }
         updater = GithubReleaseUpdater(this, OWNER, REPO, permissionResultLauncher)
-        markwon = Markwon.builder(this).usePlugin(GithubAlertsPlugin(this)).build()
         val extras = intent.extras
-        originalNotes = extras?.getString(EXTRA_NOTES).orEmpty()
-        note.value = originalNotes
         apkUrl = extras?.getString(EXTRA_URL).orEmpty()
         apkSize = extras?.getLong(EXTRA_APK_SIZE, -1L) ?: -1L
         releaseTitle = extras?.getString(EXTRA_RELEASE_TITLE).orEmpty()
@@ -183,44 +161,6 @@ class UpdateDetailsActivity : ComponentActivity() {
                 Toast.makeText(this@UpdateDetailsActivity, getString(R.string.update_failed, message), Toast.LENGTH_LONG).show()
             }
         })
-    }
-
-    private fun toggleTranslate() {
-        if (translating.value) return
-        if (originalNotes.isBlank()) {
-            Toast.makeText(this, R.string.changelog_translate_failed, Toast.LENGTH_SHORT).show()
-            return
-        }
-        if (translatedNotes == null) {
-            translating.value = true
-            val lines = originalNotes.split("\n")
-            TextTranslator.translate(lines, object : TextTranslator.Callback {
-                override fun onDone(translatedLines: List<String>) {
-                    if (isFinishing || isDestroyed) return
-                    translating.value = false
-                    if (translatedLines.size != lines.size) {
-                        translateFailed()
-                        return
-                    }
-                    translatedNotes = translatedLines.joinToString("\n")
-                    note.value = translatedNotes.orEmpty()
-                    showingTranslation.value = true
-                }
-
-                override fun onError() {
-                    if (isFinishing || isDestroyed) return
-                    translateFailed()
-                }
-
-                private fun translateFailed() {
-                    translating.value = false
-                    Toast.makeText(this@UpdateDetailsActivity, R.string.changelog_translate_failed, Toast.LENGTH_SHORT).show()
-                }
-            })
-        } else {
-            showingTranslation.value = !showingTranslation.value
-            note.value = if (showingTranslation.value) translatedNotes.orEmpty() else originalNotes
-        }
     }
 
     private fun buildColorScheme(): ColorScheme {
@@ -273,7 +213,8 @@ class UpdateDetailsActivity : ComponentActivity() {
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
-                ) { finish() },
+                ) { finish() }
+                .safeDrawingPadding(),
             contentAlignment = Alignment.Center,
         ) {
             Column(
@@ -349,16 +290,15 @@ class UpdateDetailsActivity : ComponentActivity() {
             modifier = Modifier
                 .fillMaxSize()
                 .background(colorScheme.background)
-                .systemBarsPadding()
+                .safeDrawingPadding()
                 .padding(horizontal = 16.dp, vertical = 14.dp),
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth().weight(1f),
-                horizontalArrangement = Arrangement.spacedBy(14.dp),
             ) {
                 Column(
                     modifier = Modifier
-                        .weight(0.36f)
+                        .weight(1f)
                         .fillMaxHeight()
                         .graphicsLayer {
                             scaleX = enter.value
@@ -410,38 +350,6 @@ class UpdateDetailsActivity : ComponentActivity() {
                         }
                     }
                 }
-                Column(
-                    modifier = Modifier
-                        .weight(0.64f)
-                        .fillMaxHeight()
-                        .graphicsLayer {
-                            scaleX = enter.value
-                            scaleY = enter.value
-                        }
-                        .background(colorScheme.surfaceVariant, cardShape)
-                        .padding(horizontal = 20.dp, vertical = 18.dp),
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .weight(1f)
-                            .verticalScroll(rememberScrollState()),
-                    ) {
-                        AndroidView(
-                            factory = { ctx ->
-                                TextView(ctx).apply {
-                                    movementMethod = LinkMovementMethod.getInstance()
-                                    setTextIsSelectable(true)
-                                    textSize = 14f
-                                }
-                            },
-                            update = { view ->
-                                view.setTextColor(colorScheme.onSurface.copy(alpha = 0.9f).toArgb())
-                                markwon.setMarkdown(view, note.value)
-                            },
-                        )
-                    }
-                }
             }
             Row(
                 modifier = Modifier.fillMaxWidth().padding(top = 14.dp),
@@ -458,20 +366,6 @@ class UpdateDetailsActivity : ComponentActivity() {
                     )
                 }
                 Spacer(Modifier.weight(1f))
-                if (Locale.getDefault().language != "en") {
-                    TextButton(
-                        onClick = { toggleTranslate() },
-                        enabled = !translating.value,
-                        shape = pill,
-                        colors = ButtonDefaults.textButtonColors(contentColor = colorScheme.primary),
-                    ) {
-                        Text(
-                            text = stringResource(translateLabelId()),
-                            style = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Medium, fontFamily = misans),
-                        )
-                    }
-                    Spacer(Modifier.width(8.dp))
-                }
                 Button(
                     onClick = { startDownload() },
                     enabled = !downloading.value && !downloadDone.value,
@@ -570,9 +464,4 @@ class UpdateDetailsActivity : ComponentActivity() {
         )
     }
 
-    private fun translateLabelId(): Int = when {
-        translating.value -> R.string.changelog_translating
-        showingTranslation.value -> R.string.changelog_show_original
-        else -> R.string.changelog_translate
-    }
 }

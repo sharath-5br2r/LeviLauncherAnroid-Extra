@@ -71,7 +71,7 @@ def main():
         "appKey": "levilaunchroid-extra", "appName": "LeviLaunchroid Extra",
         "arch": "all", "fileType": "APK", "brandKey": None, "brandName": None,
         "variant": None, "subVariant": None, "packageName": "org.levimc.launcher",
-        "patchSources": [], "changelogs": [],
+        "patchSources": [],
         "originBuild": version, "publishedAt": now,
     }
     for key in ("minSdk", "versionCode", "densities", "nativeLibraries"):

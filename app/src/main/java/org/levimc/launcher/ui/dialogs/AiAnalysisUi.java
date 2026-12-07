@@ -162,7 +162,7 @@ public final class AiAnalysisUi {
                     @Override
                     public void configureTheme(MarkwonTheme.Builder builder) {
                         builder.linkColor(activity.getColor(R.color.primary))
-                                .codeTextColor(activity.getColor(R.color.changelog_fix))
+                                .codeTextColor(activity.getColor(R.color.ai_analysis_fix))
                                 .codeBackgroundColor(Color.TRANSPARENT)
                                 .codeBlockTextColor(activity.getColor(R.color.on_surface))
                                 .codeBlockBackgroundColor(Color.TRANSPARENT);

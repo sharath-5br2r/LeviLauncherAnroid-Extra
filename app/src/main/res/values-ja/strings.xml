@@ -977,10 +977,6 @@
     <string name="mod_config_hotbar_slot_enabled">ホットバースロット %1$d を表示</string>
     <string name="mod_config_hotbar_slot_size">ホットバースロット %1$d のサイズ (dp)</string>
     <string name="mod_config_hotbar_slot_opacity">ホットバースロット %1$d の不透明度</string>
-    <!-- Changelog & News -->
-    <string name="changelog_title">新機能</string>
-    <string name="changelog_version">LeviLauncher Modder %1$s</string>
-    <string name="changelog_continue">続行</string>
     <string name="news_title">ランチャーニュース</string>
     <string name="news_subtitle">LeviLauncher Modder チームからの更新、告知、重要なお知らせです。</string>
     <string name="news_enable_notifications">通知を有効にする</string>

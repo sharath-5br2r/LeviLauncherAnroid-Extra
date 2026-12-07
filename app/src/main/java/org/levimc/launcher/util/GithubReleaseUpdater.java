@@ -119,7 +119,6 @@ public class GithubReleaseUpdater {
                     JSONObject json = new JSONObject(body);
                     String latestVersion = json.getString("tag_name");
                     String releaseTitle = json.optString("name", latestVersion);
-                    String releaseNotes = json.optString("body", "");
                     JSONArray assets = json.getJSONArray("assets");
                     JSONObject apkAsset = pickApkAsset(assets);
                     if (apkAsset == null) {
@@ -131,7 +130,7 @@ public class GithubReleaseUpdater {
                     long apkSize = apkAsset.optLong("size", -1L);
                     String localVersion = activity.getPackageManager().getPackageInfo(activity.getPackageName(), 0).versionName;
                     if (compareVersion(latestVersion, localVersion) > 0) {
-                        openUpdateDetails(releaseTitle, releaseNotes, downloadUrl, apkSize, false);
+                        openUpdateDetails(releaseTitle, downloadUrl, apkSize, false);
                     } else {
                         releaseUpdateFlow();
                         activity.runOnUiThread(() ->
@@ -165,7 +164,6 @@ public class GithubReleaseUpdater {
                     JSONObject json = new JSONObject(body);
                     String latestVersion = json.getString("tag_name");
                     String releaseTitle = json.optString("name", latestVersion);
-                    String releaseNotes = json.optString("body", "");
                     JSONArray assets = json.getJSONArray("assets");
                     JSONObject apkAsset = pickApkAsset(assets);
                     if (apkAsset == null) {
@@ -178,7 +176,7 @@ public class GithubReleaseUpdater {
                     String localVersion = activity.getPackageManager().getPackageInfo(activity.getPackageName(), 0).versionName;
 
                     if (compareVersion(latestVersion, localVersion) > 0) {
-                        openUpdateDetails(releaseTitle, releaseNotes, downloadUrl, apkSize, true);
+                        openUpdateDetails(releaseTitle, downloadUrl, apkSize, true);
                     } else {
                         releaseUpdateFlow();
                     }
@@ -348,9 +346,9 @@ public class GithubReleaseUpdater {
         return universal != null ? universal : fallback;
     }
 
-    private void openUpdateDetails(String releaseTitle, String releaseNotes,
-                                    String downloadUrl, long apkSize, boolean showAskDialog) {
-        UpdateDetailsActivity.start(activity.getApplicationContext(), releaseTitle, releaseNotes,
+    private void openUpdateDetails(String releaseTitle, String downloadUrl,
+                                    long apkSize, boolean showAskDialog) {
+        UpdateDetailsActivity.start(activity.getApplicationContext(), releaseTitle,
                 downloadUrl, apkSize, showAskDialog);
     }
 

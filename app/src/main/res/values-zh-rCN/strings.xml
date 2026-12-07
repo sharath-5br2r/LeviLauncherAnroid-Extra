@@ -1007,10 +1007,6 @@
     <string name="mod_config_hotbar_slot_enabled">显示快捷栏槽位 %1$d</string>
     <string name="mod_config_hotbar_slot_size">快捷栏槽位 %1$d 大小 (dp)</string>
     <string name="mod_config_hotbar_slot_opacity">快捷栏槽位 %1$d 不透明度</string>
-    <!-- Changelog & News -->
-    <string name="changelog_title">新增内容</string>
-    <string name="changelog_version">LeviLauncher Modder %1$s</string>
-    <string name="changelog_continue">继续</string>
     <string name="news_title">启动器新闻</string>
     <string name="news_subtitle">来自 LeviLauncher Modder 团队的更新、公告和重要通知。</string>
     <string name="news_enable_notifications">启用通知</string>

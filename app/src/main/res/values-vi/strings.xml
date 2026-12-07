@@ -1193,15 +1193,6 @@
     <string name="mod_config_hotbar_slot_enabled">Hiển thị ô thanh nhanh %1$d</string>
     <string name="mod_config_hotbar_slot_size">Kích thước ô thanh nhanh %1$d (dp)</string>
     <string name="mod_config_hotbar_slot_opacity">Độ mờ ô thanh nhanh %1$d</string>
-    <!-- Changelog & News -->
-    <string name="changelog_title">Có gì mới</string>
-    <string name="changelog_translate">Dịch</string>
-    <string name="changelog_translating">Đang dịch…</string>
-    <string name="changelog_show_original">Xem bản gốc</string>
-    <string name="changelog_translate_failed">Dịch không được rồi, thử lại nha</string>
-    <string name="changelog_version">LeviLauncher Modder %1$s</string>
-    <string name="changelog_continue">Tiếp tục</string>
-    <string name="changelog_close">Đóng</string>
     <string name="abi_warning_title">Cảnh báo!</string>
     <string name="abi_warning_message">Bạn đang sử dụng thiết bị arm64-v8a. Việc chạy bản armeabi-v7a của %1$s có thể mang đến trải nghiệm không ổn định. Bạn có muốn sử dụng phiên bản arm64-v8a của %1$s chứ?</string>
     <string name="abi_warning_download">Tải bản arm64-v8a</string>
@@ -1394,6 +1385,8 @@
     <string name="discord_account">Tài khoản Discord</string>
     <string name="discord_log_in">Đăng nhập Discord</string>
     <string name="discord_log_out">Đăng xuất (%1$s)</string>
+    <string name="discord_rpc_reauth_required">Chưa kết nối được với Discord. Phiên đăng nhập hết hạn rồi, đăng nhập lại để Rich Presence chạy tiếp nha.</string>
+    <string name="discord_rpc_reauth_action">Đăng nhập lại</string>
     <string name="rpc_launcher_home">Đang ở launcher</string>
     <string name="rpc_instances">Đang quản lý phiên bản</string>
     <string name="rpc_content">Đang xem nội dung phiên bản</string>
@@ -1416,6 +1409,7 @@
     <string name="explorer_empty">Thư mục này trống</string>
     <string name="explorer_no_instances">Chưa có phiên bản nào. Thêm một cái rồi quay lại nha.</string>
     <string name="explorer_entry_folder">Thư mục</string>
+    <string name="explorer_view_image">Xem ảnh</string>
     <string name="explorer_open">Mở</string>
     <string name="explorer_copy">Sao chép</string>
     <string name="explorer_cut">Cắt</string>

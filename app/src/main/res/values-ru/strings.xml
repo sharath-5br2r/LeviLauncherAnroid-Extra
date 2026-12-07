@@ -985,10 +985,6 @@
     <string name="mod_config_hotbar_slot_enabled">Показывать слот %1$d панели быстрого доступа</string>
     <string name="mod_config_hotbar_slot_size">Размер слота %1$d панели быстрого доступа (dp)</string>
     <string name="mod_config_hotbar_slot_opacity">Непрозрачность слота %1$d панели быстрого доступа</string>
-    <!-- Changelog & News -->
-    <string name="changelog_title">Что нового</string>
-    <string name="changelog_version">LeviLauncher Modder %1$s</string>
-    <string name="changelog_continue">Продолжить</string>
     <string name="news_title">Новости лаунчера</string>
     <string name="news_subtitle">Обновления, объявления и важные уведомления от команды LeviLauncher Modder.</string>
     <string name="news_enable_notifications">Включить уведомления</string>

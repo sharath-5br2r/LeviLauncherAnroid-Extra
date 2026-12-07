@@ -118,15 +118,6 @@
 
 
         <service
-            android:name="org.levimc.launcher.core.minecraft.MinecraftForegroundService"
-            android:exported="false"
-            android:foregroundServiceType="specialUse">
-            <property
-                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Keeps the user-started Minecraft runtime at foreground-process priority while the game activity is backgrounded." />
-        </service>
-
-        <service
             android:name="org.levimc.launcher.core.news.LauncherNewsMessagingService"
             android:exported="false">
             <intent-filter>

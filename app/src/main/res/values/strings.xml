@@ -875,12 +875,6 @@
     <string name="foreground_service_channel">Minecraft background protection</string>
     <string name="foreground_service_notification_title">Minecraft is being kept active</string>
     <string name="foreground_service_notification_text">Minecraft background mode is active. CPU and network access are being kept available for the current session.</string>
-
-
-
-
-
-
     <string name="logcat_live">Logcat: <b>live</b></string>
     <string name="logcat_paused">Logcat: paused</string>
     <!-- Logcat Overlay i18n -->
@@ -1348,15 +1342,6 @@
     <string name="mod_config_hotbar_slot_enabled">Show hotbar slot %1$d</string>
     <string name="mod_config_hotbar_slot_size">Hotbar slot %1$d size (dp)</string>
     <string name="mod_config_hotbar_slot_opacity">Hotbar slot %1$d opacity</string>
-    <!-- Changelog & News -->
-    <string name="changelog_title">What’s new</string>
-    <string name="changelog_translate">Translate</string>
-    <string name="changelog_translating">Translating…</string>
-    <string name="changelog_show_original">Show original</string>
-    <string name="changelog_translate_failed">Translation failed</string>
-    <string name="changelog_version">LeviLauncher Modder %1$s</string>
-    <string name="changelog_continue">Continue</string>
-    <string name="changelog_close">Close</string>
     <string name="abi_warning_title">Warning!</string>
     <string name="abi_warning_message">You are using an arm64-v8a device. Running the armeabi-v7a build of %1$s may be unstable. Do you want to get the arm64-v8a build of %1$s instead?</string>
     <string name="abi_warning_download">Download arm64-v8a build</string>
@@ -1518,6 +1503,8 @@
     <string name="discord_account">Discord account</string>
     <string name="discord_log_in">Log in to Discord</string>
     <string name="discord_log_out">Log out (%1$s)</string>
+    <string name="discord_rpc_reauth_required">Cannot connect to Discord. Your session expired, log in again so Rich Presence keeps working.</string>
+    <string name="discord_rpc_reauth_action">Log in again</string>
     <string name="rpc_launcher_home">Browsing the launcher</string>
     <string name="rpc_instances">Managing instances</string>
     <string name="rpc_content">Browsing instance content</string>
@@ -1540,6 +1527,7 @@
     <string name="explorer_empty">This folder is empty</string>
     <string name="explorer_no_instances">No instances. Add one first, then come back.</string>
     <string name="explorer_entry_folder">Folder</string>
+    <string name="explorer_view_image">View image</string>
     <string name="explorer_open">Open</string>
     <string name="explorer_copy">Copy</string>
     <string name="explorer_cut">Cut</string>

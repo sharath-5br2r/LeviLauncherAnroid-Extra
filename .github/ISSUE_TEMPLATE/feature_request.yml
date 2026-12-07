@@ -1,12 +1,31 @@
 name: Feature request
 description: Suggest a new feature or improvement
+title: "[Feature] "
 labels: ["type: enhancement"]
 type: Feature
 body:
-  - type: textarea
-    id: description
+  - type: markdown
     attributes:
-      label: Description
-      description: What do you want, and why? English or Chinese please.
+      value: |
+        Please search existing issues before submitting a duplicate.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / motivation
+      description: What are you trying to do that the launcher doesn't support?
     validations:
       required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
