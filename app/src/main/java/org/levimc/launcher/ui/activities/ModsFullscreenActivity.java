@@ -222,7 +222,7 @@ public class ModsFullscreenActivity extends BaseActivity {
         });
     }
 
-    /** "Get mods": LeviMC mods (package browser) or the external mod catalog. */
+    /** "Get mods": the Marketplace (package browser) or the external mod catalog. */
     private void showGetModsMenu(View anchor) {
         new LauncherPopup(anchor)
                 .section(getString(R.string.mods_get_mods))

@@ -359,10 +359,14 @@ public class PackageActivity extends BaseActivity {
                 finish();
             });
         }
-        meta.setText(PkgUi.metaLine(PkgUi.formatDate(this, p.updated),
-                String.format(Locale.getDefault(), "★ %d", (long) p.stars), PkgUi.license(this, p)));
+        PkgUi.bindStats(meta, p, true);
         PkgUi.bindBadge(availability, p.availability(PackageService.rid()));
         idChip.setText(getString(R.string.pkg_identifier, p.identifier));
+        // The license is a field of the page, not one of the stats.
+        TextView license = findViewById(R.id.pkg_pkg_license);
+        String licenseText = PkgUi.license(this, p);
+        license.setText(getString(R.string.pkg_license_label, licenseText));
+        license.setVisibility(licenseText.isEmpty() ? View.GONE : View.VISIBLE);
         idChip.setOnLongClickListener(v -> {
             copyToClipboard(p.identifier);
             return true;
@@ -877,7 +881,8 @@ public class PackageActivity extends BaseActivity {
             void bind(Row row) {
                 Context ctx = itemView.getContext();
                 CatalogModels.PackageFile f = row.state.file;
-                title.setText(ctx.getString(R.string.pkg_file_title, packageName, f.version));
+                String fileTitle = ctx.getString(R.string.pkg_file_title, packageName, f.version);
+                title.setText(f.modpack ? ctx.getString(R.string.pkg_file_title_modpack, fileTitle) : fileTitle);
                 PkgUi.bindBadge(badge, f.availability(rid));
                 ranges.setText(f.llRanges.isEmpty()
                         ? ctx.getString(R.string.pkg_game_versions_unrestricted)
@@ -911,7 +916,8 @@ public class PackageActivity extends BaseActivity {
                         }
                     });
                 }
-                boolean disabled = installDisabled || (row.state.hasLLRequirement && !mappingAvailable);
+                // A modpack can make the instance it runs on, so it is installable without one.
+                boolean disabled = (installDisabled && !f.modpack) || (row.state.hasLLRequirement && !mappingAvailable);
                 install.setEnabled(!disabled);
                 install.setAlpha(disabled ? 0.5f : 1f);
                 install.setContentDescription(ctx.getString(R.string.pkg_install) + " " + packageName + " " + f.version);

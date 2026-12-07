@@ -7,13 +7,15 @@
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%2020-blue.svg?style=flat-square)](https://www.apache.org/licenses/LICENSE-2.0)
 [![Android](https://img.shields.io/badge/Android-9.0%2B-green?style=flat-square&logo=android)](https://www.android.com/)
 
+**[Documentation](https://levimc.org/LeviLauncher/?platform=android)** · **[Native mod development](https://levimc.org/tutorials/develop/first-android-mod/)**
+
 </div>
 
 ---
 
 ## About
 
-LeviLauncherAndroid-Extra is a modified fork of [LeviLauncher for Android](https://github.com/LiteLDev/LeviLauncher-Android), developed by the LeviMC team.
+LeviLauncherAndroid-Extra is a modified fork of [LeviLauncher for Android](https://github.com/LiteLDev/LeviLauncher-Android), the Android version maintained by the LeviMC team. The Windows version is developed at [LiteLDev/LeviLauncher](https://github.com/LiteLDev/LeviLauncher).
 
 **[中文文档 / Chinese Documentation](README_zh.md)**
 
