@@ -1,5 +1,5 @@
-blank_issues_enabled: true
+blank_issues_enabled: false
 contact_links:
   - name: Documentation
-    url: https://github.com/sang765/LeviDroid-Modder/tree/dev/docs
-    about: Read the project documentation before opening an issue.
+    url: https://levimc.org/LeviLauncher/
+    about: Usage questions — please check the docs first.

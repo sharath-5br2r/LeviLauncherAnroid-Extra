@@ -235,6 +235,10 @@
     <!-- Sort all other languages alphabetically by their display name. -->
     <string name="language">言語 (Language)</string>
     <string name="english">英語 (English)</string>
+    <string name="arabic">العربية الفصحى (Arabic)</string>
+    <string name="bangla">বাংলা (Bangla)</string>
+    <string name="korean">한국어 (Korean)</string>
+    <string name="thai">ไทย (Thai)</string>
     <string name="chinese">简体中文 (Chinese)</string>
     <string name="french">Français (French)</string>
     <string name="hindi">हिन्दी (Hindi)</string>
@@ -611,6 +615,9 @@
     <string name="zoom_keybind_tap_to_change">タップして変更</string>
     <string name="inbuilt_mod_fps_display">FPS 表示</string>
     <string name="inbuilt_mod_fps_display_desc">現在のフレームレート (FPS) を表示</string>
+    <string name="inbuilt_mod_fps_unlocker">FPS 制限解除</string>
+    <string name="inbuilt_mod_fps_unlocker_desc">VSync によるフレームレート制限を解除します。</string>
+    <string name="mod_config_target_fps">目標 FPS（0 = 無制限）</string>
     <string name="inbuilt_mod_cps_display">CPS 表示</string>
     <string name="inbuilt_mod_cps_display_desc">秒間のクリック数 (CPS) を表示</string>
     <string name="inbuilt_mod_snaplook">スナップルック</string>

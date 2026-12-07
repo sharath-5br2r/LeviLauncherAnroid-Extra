@@ -14,8 +14,10 @@ public class FeatureSettings {
     private boolean foregroundServiceEnabled = false;
     private boolean discordRpcEnabled = false;
     private Boolean crashUploadEnabled = true;
+    private boolean discordRichPresenceEnabled = true;
     /** Package mirror mode: "on" or "off"; null means auto (region detection). */
     private String pkgMirrorMode;
+    /** Whether packages' hook scripts run; null means true. */
     private Boolean pkgRunScripts = true;
 
     public enum StorageType {
@@ -64,6 +66,9 @@ public class FeatureSettings {
 
     public boolean isDiscordRpcEnabled() { return discordRpcEnabled; }
     public void setDiscordRpcEnabled(boolean enabled) { this.discordRpcEnabled = enabled; autoSave(); }
+
+    public boolean isDiscordRichPresenceEnabled() { return discordRichPresenceEnabled; }
+    public void setDiscordRichPresenceEnabled(boolean enabled) { this.discordRichPresenceEnabled = enabled; autoSave(); }
 
     public boolean isCrashUploadEnabled() { return crashUploadEnabled == null || crashUploadEnabled; }
     public void setCrashUploadEnabled(boolean enabled) { this.crashUploadEnabled = enabled; autoSave(); }

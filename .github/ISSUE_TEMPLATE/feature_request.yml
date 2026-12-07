@@ -1,30 +1,12 @@
 name: Feature request
-description: Suggest an improvement or new capability for LeviLauncher Modder.
-title: "[Feature] "
-labels: ["enhancement"]
+description: Suggest a new feature or improvement
+labels: ["type: enhancement"]
+type: Feature
 body:
-  - type: markdown
-    attributes:
-      value: |
-        Please search existing issues before submitting a duplicate.
   - type: textarea
-    id: problem
+    id: description
     attributes:
-      label: Problem / motivation
-      description: What are you trying to do that the launcher doesn't support?
+      label: Description
+      description: What do you want, and why? English or Chinese please.
     validations:
       required: true
-  - type: textarea
-    id: solution
-    attributes:
-      label: Proposed solution
-    validations:
-      required: true
-  - type: textarea
-    id: alternatives
-    attributes:
-      label: Alternatives considered
-  - type: textarea
-    id: extra
-    attributes:
-      label: Additional context

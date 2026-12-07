@@ -235,6 +235,10 @@
     <!-- Sort all other languages alphabetically by their display name. -->
     <string name="language">Idioma (Language)</string>
     <string name="english">Inglés (English)</string>
+    <string name="arabic">العربية الفصحى (Arabic)</string>
+    <string name="bangla">বাংলা (Bangla)</string>
+    <string name="korean">한국어 (Korean)</string>
+    <string name="thai">ไทย (Thai)</string>
     <string name="chinese">简体中文 (Chinese)</string>
     <string name="french">Français (French)</string>
     <string name="hindi">हिन्दी (Hindi)</string>
@@ -611,6 +615,9 @@
     <string name="zoom_keybind_tap_to_change">Toca para cambiar</string>
     <string name="inbuilt_mod_fps_display">Mostrar FPS</string>
     <string name="inbuilt_mod_fps_display_desc">Muestra los cuadros por segundo actuales</string>
+    <string name="inbuilt_mod_fps_unlocker">Desbloqueador de FPS</string>
+    <string name="inbuilt_mod_fps_unlocker_desc">Permite superar el límite de FPS de VSync.</string>
+    <string name="mod_config_target_fps">FPS objetivo (0 = sin límite)</string>
     <string name="inbuilt_mod_cps_display">Mostrar CPS</string>
     <string name="inbuilt_mod_cps_display_desc">Muestra los clics por segundo</string>
     <string name="inbuilt_mod_snaplook">Snaplook</string>

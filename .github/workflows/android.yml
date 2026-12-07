@@ -365,13 +365,18 @@ jobs:
           UPSTREAM="${{ needs.check.outputs.upstream_tag }}"
           REPO="${{ github.repository }}"
 
-          python3 scripts/render_release_notes.py resources/launcher/changelog.json release_notes.md
+          gh api --method POST "repos/$REPO/releases/generate-notes" \
+            -f tag_name="$TAG" \
+            -f target_commitish="$GITHUB_SHA" \
+            --jq .body > release_notes.md
           echo "" >> release_notes.md
           echo "### Custom Build Info" >> release_notes.md
           echo "Built against upstream release \`$UPSTREAM\`." >> release_notes.md
           echo "Custom version: \`$VER\`" >> release_notes.md
           echo "" >> release_notes.md
           echo "**Full Changelog**: https://github.com/${REPO}/compare/${TAG}...${TAG}" >> release_notes.md
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Generate build.json
         run: |
