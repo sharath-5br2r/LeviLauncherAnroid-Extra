@@ -12,8 +12,6 @@ if (localPropertiesFile.exists()) {
     localProperties.load(new FileInputStream(localPropertiesFile))
 }
 
-        .getOrElse(discordProperties.getProperty('large_image', '')).trim()
-
 def curseForgeApiKey = localProperties.getProperty('curseforge.api_key', '').trim()
 
 // Fallback for local debug builds only: the same obfuscated key LeviLauncher
@@ -228,6 +226,7 @@ dependencies {
         exclude group: 'com.atlassian.commonmark'
     }
     implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
     testImplementation libs.junit
     androidTestImplementation libs.ext.junit
     androidTestImplementation libs.espresso.core
