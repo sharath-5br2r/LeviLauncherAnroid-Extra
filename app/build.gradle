@@ -76,7 +76,7 @@ android {
         buildConfigField "String", "DISCORD_CLIENT_ID", "\"${localProperties.getProperty('discord.client_id', '')}\""
         ndk {
             //noinspection ChromeOsAbiSupport
-            abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64', 'x86'
+            abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64'
         }
         externalNativeBuild {
             cmake {

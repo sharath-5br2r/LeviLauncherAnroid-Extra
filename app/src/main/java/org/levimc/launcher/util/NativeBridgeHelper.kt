@@ -22,8 +22,19 @@ object NativeBridgeHelper {
         return LauncherApplication.context
     }
 
+    private fun isArm64Process(): Boolean {
+        val arch = System.getProperty("os.arch") ?: ""
+        if (arch.contains("aarch64") || arch.contains("arm64")) return true
+        val cpuAbi = android.os.Build.CPU_ABI
+        if (cpuAbi.contains("x86") || cpuAbi.contains("armeabi-v7a")) return false
+        return cpuAbi.contains("arm64") || cpuAbi.contains("aarch64")
+    }
+
     @JvmStatic
     fun ensureGxCoreLoaded(): Boolean {
+        if (!isArm64Process()) {
+            return false
+        }
         if (gxcoreLoaded) {
             return true
         }
@@ -74,7 +85,7 @@ object NativeBridgeHelper {
     @JvmStatic
     fun loadMinecraftRuntime(libraryPath: String) {
         if (!ensureGxCoreLoaded()) {
-            throw UnsatisfiedLinkError("Failed to load gxcore for the Minecraft runtime")
+            return
         }
         nativeLoadMinecraftRuntime(libraryPath)?.let { error ->
             throw UnsatisfiedLinkError(error)
