@@ -153,6 +153,7 @@ public class ModsFullscreenActivity extends BaseActivity {
     }
 
     private void setupViews() {
+
         Button addModButton = findViewById(R.id.add_mod_fullscreen_button);
         addModButton.setVisibility(View.VISIBLE);
         addModButton.setOnClickListener(v -> showAddModDialog());
@@ -163,6 +164,7 @@ public class ModsFullscreenActivity extends BaseActivity {
 
         modMenuSwitch = findViewById(R.id.mod_menu_switch);
         syncModMenuSwitch();
+
 
         subtitle = findViewById(R.id.mods_subtitle);
         countLabel = findViewById(R.id.mods_count);
@@ -211,6 +213,7 @@ public class ModsFullscreenActivity extends BaseActivity {
         if (root != null) new PersonalizationManager(this).applyAccentToView(root, this);
     }
 
+
     private void syncModMenuSwitch() {
         modMenuSwitch.setOnCheckedChangeListener(null);
         modMenuSwitch.setChecked(inbuiltModManager.isModMenuEnabled());
@@ -234,6 +237,7 @@ public class ModsFullscreenActivity extends BaseActivity {
                             : new Intent(this, ExternalModsActivity.class);
                     startActivity(intent, ActivityOptionsCompat.makeCustomAnimation(this, R.anim.fade_in, R.anim.fade_out).toBundle());
                 }).show();
+
     }
 
     private void updateSortHeader() {

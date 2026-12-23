@@ -1,0 +1,409 @@
+name: Scheduled upstream release check
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions: write-all
+
+concurrency:
+  group: android-upstream-build
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    outputs:
+      upstream_tag: ${{ steps.latest.outputs.tag }}
+      should_run: ${{ steps.check.outputs.should_run }}
+      release_tag: ${{ steps.check.outputs.release_tag }}
+      release_name: ${{ steps.check.outputs.release_name }}
+      version_name: ${{ steps.check.outputs.version_name }}
+
+    steps:
+      - name: Determine latest upstream release tag
+        id: latest
+        run: |
+          set -euo pipefail
+
+          LATEST_TAG=$(
+            git ls-remote --tags https://github.com/LiteLDev/LeviLaunchroid.git \
+              | awk '{print $2}' \
+              | sed 's#refs/tags/##; s/\^{}$//' \
+              | sort -V \
+              | tail -n 1
+          )
+
+          if [ -z "$LATEST_TAG" ]; then
+            echo "No upstream release tag found."
+            exit 1
+          fi
+
+          echo "tag=$LATEST_TAG" >> "$GITHUB_OUTPUT"
+          echo "Latest upstream release tag: $LATEST_TAG"
+
+      - name: Determine whether to build
+        id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          UPSTREAM_TAG="${{ steps.latest.outputs.tag }}"
+
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "Manual workflow dispatch detected."
+            echo "Forcing build regardless of upstream sync state."
+
+            SHOULD_RUN=true
+
+          else
+            if git ls-remote --exit-code --tags \
+                "https://github.com/${{ github.repository }}.git" \
+                "refs/tags/sync/$UPSTREAM_TAG" >/dev/null 2>&1; then
+
+              echo "Upstream $UPSTREAM_TAG is already synced."
+              echo "Scheduled build will be skipped."
+
+              SHOULD_RUN=false
+
+            else
+              echo "New upstream tag detected: $UPSTREAM_TAG"
+              echo "Scheduled build will run."
+
+              SHOULD_RUN=true
+            fi
+          fi
+
+          echo "should_run=$SHOULD_RUN" >> "$GITHUB_OUTPUT"
+
+          if [ "$SHOULD_RUN" = "false" ]; then
+            exit 0
+          fi
+
+          VERSION_BASE="${UPSTREAM_TAG#v}"
+
+          EXISTING=$(
+            gh api \
+              "repos/${{ github.repository }}/releases" \
+              --paginate \
+              --jq '.[].tag_name' \
+              | grep -E "^v${UPSTREAM_TAG#v}" \
+              || true
+          )
+
+          if [ -z "$EXISTING" ]; then
+            REVISION=1
+            RELEASE_TAG="v${VERSION_BASE}-r${REVISION}"
+            RELEASE_NAME="LeviLaunchroid v${VERSION_BASE} (r${REVISION})"
+          else
+            MAX_REV=$(
+              echo "$EXISTING" \
+                | grep -oE "r[0-9]+$" \
+                | tr -d 'r' \
+                | sort -n \
+                | tail -1 \
+                || true
+            )
+
+            if [ -z "$MAX_REV" ]; then
+              REVISION=1
+            else
+              REVISION=$((MAX_REV + 1))
+            fi
+
+            RELEASE_TAG="v${VERSION_BASE}-r${REVISION}"
+            RELEASE_NAME="LeviLaunchroid v${VERSION_BASE} (r${REVISION})"
+          fi
+
+          VERSION_NAME="${VERSION_BASE}-r${REVISION}"
+
+          echo "release_tag=$RELEASE_TAG" >> "$GITHUB_OUTPUT"
+          echo "release_name=$RELEASE_NAME" >> "$GITHUB_OUTPUT"
+          echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
+
+          echo "Upstream tag : $UPSTREAM_TAG"
+          echo "Version base : $VERSION_BASE"
+          echo "Revision     : $REVISION"
+          echo "versionName  : $VERSION_NAME"
+          echo "Release tag  : $RELEASE_TAG"
+          echo "Release name : $RELEASE_NAME"
+
+  sync:
+    needs: check
+    if: needs.check.outputs.should_run == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Configure git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Sync and merge upstream tag
+        run: |
+          set -euo pipefail
+
+          UPSTREAM_TAG="${{ needs.check.outputs.upstream_tag }}"
+
+          # Preserving custom patches in local branch
+          git branch -m main custom-patches
+          git remote add upstream https://github.com/LiteLDev/LeviLaunchroid.git || true
+          git fetch upstream --tags --quiet
+          git fetch upstream "$UPSTREAM_TAG" --quiet
+
+          # Start fresh main at upstream tag
+          git checkout -B main "refs/tags/$UPSTREAM_TAG"
+
+          # Merge custom patches onto main
+          set +e
+          git merge custom-patches --no-edit -m "Merge custom patches into upstream $UPSTREAM_TAG"
+          status=$?
+          set -e
+
+          if [ $status -ne 0 ]; then
+            echo "Automatic merge of upstream tag $UPSTREAM_TAG produced conflicts!"
+            git merge --abort || true
+            exit 1
+          fi
+
+          git push origin main --force
+
+  build:
+    needs: [check, sync]
+    if: needs.sync.result == 'success'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          submodules: recursive
+
+      - name: Prepare google-services.json
+        env:
+          GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
+        run: |
+          set -euo pipefail
+
+          mkdir -p app
+
+          if [ -z "${GOOGLE_SERVICES_JSON_BASE64:-}" ]; then
+            echo "HAS_GOOGLE_SERVICES=false" >> "$GITHUB_ENV"
+            echo "GOOGLE_SERVICES_JSON_BASE64 is not configured; using CI-only Firebase placeholder."
+
+            cat > app/google-services.json << 'EOF'
+          {
+            "project_info": {
+              "project_number": "000000000000",
+              "project_id": "ci-placeholder",
+              "storage_bucket": "ci-placeholder.appspot.com"
+            },
+            "client": [
+              {
+                "client_info": {
+                  "mobilesdk_app_id": "1:000000000000:android:0000000000000000000000",
+                  "android_client_info": {
+                    "package_name": "org.levimc.launcher"
+                  }
+                },
+                "oauth_client": [],
+                "api_key": [
+                  {
+                    "current_key": "AIzaSyCIOnlyPlaceholderKey"
+                  }
+                ],
+                "services": {
+                  "appinvite_service": {
+                    "other_platform_oauth_client": []
+                  }
+                }
+              }
+            ],
+            "configuration_version": "1"
+          }
+          EOF
+            exit 0
+          fi
+
+          printf '%s' "${GOOGLE_SERVICES_JSON_BASE64}" \
+            | base64 --decode \
+            > app/google-services.json
+
+          python3 -m json.tool app/google-services.json > /dev/null
+
+          python3 - << 'EOF'
+          import json
+          import sys
+
+          expected = "org.levimc.launcher"
+
+          with open("app/google-services.json", encoding="utf-8") as fp:
+              data = json.load(fp)
+
+          package_names = {
+              client.get("client_info", {})
+              .get("android_client_info", {})
+              .get("package_name")
+              for client in data.get("client", [])
+          }
+
+          if expected not in package_names:
+              actual = ", ".join(
+                  sorted(name for name in package_names if name)
+              ) or "<none>"
+
+              print(
+                  f"google-services.json package_name mismatch: "
+                  f"expected {expected}, got {actual}",
+                  file=sys.stderr
+              )
+
+              sys.exit(1)
+          EOF
+
+          echo "HAS_GOOGLE_SERVICES=true" >> "$GITHUB_ENV"
+
+      - name: Setup Java JDK
+        uses: actions/setup-java@v4
+        with:
+          java-version: "21"
+          distribution: temurin
+
+      - name: Cache Gradle packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+
+      - name: Cache Android SDK
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/android-sdk
+            ~/Android/Sdk
+          key: android-sdk-${{ runner.os }}-${{ hashFiles('.github/workflows/android.yml') }}
+          restore-keys: |
+            android-sdk-${{ runner.os }}-
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Accept Licenses & Install Build Tools
+        run: |
+          yes | sdkmanager --licenses || true
+          sdkmanager "build-tools;35.0.0"
+
+      - name: Setup Android NDK
+        uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r28c
+          link-to-sdk: true
+
+      - name: Grant Execute Permission to gradlew
+        run: chmod +x ./gradlew
+
+      - name: Build Release APK
+        run: |
+          ./gradlew \
+            :app:assembleArm64Release \
+            :app:assembleArmv7Release \
+            :app:assembleX86_64Release \
+            -PversionName="${{ needs.check.outputs.version_name }}" --stacktrace
+
+      - name: Sign Release APKs
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_P12_BASE64 }}
+          KEY_ALIAS: ${{ vars.KEYSTORE_ALIAS }}
+          STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEYSTORE_KEY_PASSWORD || secrets.KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          VERSION="${{ needs.check.outputs.version_name }}"
+          BT="$ANDROID_HOME/build-tools/35.0.0"
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/levi.p12"
+          for FLAVOR in arm64 armv7 x86_64; do
+            case "$FLAVOR" in
+              arm64) ABI=arm64-v8a ;;
+              armv7) ABI=armeabi-v7a ;;
+              x86_64) ABI=x86_64 ;;
+            esac
+            SRC="app/build/outputs/apk/${FLAVOR}/release/app-${FLAVOR}-release-unsigned.apk"
+            DST="levilaunchroid-extra-v${VERSION}-${ABI}.apk"
+            cp "$SRC" "$DST"
+            "$BT/zipalign" -f -p 4 "$DST" "$DST.aligned"
+            mv "$DST.aligned" "$DST"
+            "$BT/apksigner" sign --ks "$RUNNER_TEMP/levi.p12" --ks-type pkcs12 \
+              --ks-key-alias "$KEY_ALIAS" --ks-pass env:STORE_PASSWORD \
+              --key-pass env:KEY_PASSWORD "$DST"
+            "$BT/apksigner" verify "$DST"
+          done
+          rm -f "$RUNNER_TEMP/levi.p12"
+
+      - name: Upload Signed APK Artifact
+        uses: actions/upload-artifact@v4.6.2
+        with:
+          name: levilaunchroid-extra-v${{ needs.check.outputs.version_name }}-apks
+          path: levilaunchroid-extra-v${{ needs.check.outputs.version_name }}-*.apk
+
+      - name: Generate build.json
+        run: |
+          set -euo pipefail
+          printf '{}\n' > build.json
+
+      - name: Convert build.json to release manifest
+        env:
+          RELEASE_VERSION: ${{ needs.check.outputs.version_name }}
+          APK_FILES: levilaunchroid-extra-v${{ needs.check.outputs.version_name }}-arm64-v8a.apk,levilaunchroid-extra-v${{ needs.check.outputs.version_name }}-armeabi-v7a.apk,levilaunchroid-extra-v${{ needs.check.outputs.version_name }}-x86_64.apk
+        run: python3 .github/workflows/scripts/generate_build_manifest.py
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.check.outputs.release_tag }}
+          name: ${{ needs.check.outputs.release_name }}
+          target_commitish: ${{ github.sha }}
+          prerelease: false
+          make_latest: true
+          files: |
+            levilaunchroid-extra-v${{ needs.check.outputs.version_name }}-arm64-v8a.apk
+            levilaunchroid-extra-v${{ needs.check.outputs.version_name }}-armeabi-v7a.apk
+            levilaunchroid-extra-v${{ needs.check.outputs.version_name }}-x86_64.apk
+            build.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create sync marker
+        if: github.event_name == 'schedule'
+        run: |
+          set -euo pipefail
+
+          TAG="${{ needs.check.outputs.upstream_tag }}"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          git tag "sync/$TAG"
+          git push origin "sync/$TAG"
+
+  trigger_cleanup:
+    needs: [build]
+    if: ${{ needs.build.result == 'success' }}
+    uses: ./.github/workflows/cleanup.yml
+    secrets: inherit
+

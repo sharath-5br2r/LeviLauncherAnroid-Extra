@@ -12,7 +12,10 @@ public class FeatureSettings {
     private boolean memoryEditorEnabled = false;
     private boolean appLevelLoggingEnabled = false;
     private boolean foregroundServiceEnabled = false;
+
     private boolean discordRpcEnabled = false;
+private boolean lowerTouchLatencyEnabled = false;
+
     private Boolean crashUploadEnabled = true;
     private boolean discordRichPresenceEnabled = true;
     /** Package mirror mode: "on" or "off"; null means auto (region detection). */
@@ -64,8 +67,11 @@ public class FeatureSettings {
     public boolean isForegroundServiceEnabled() { return foregroundServiceEnabled; }
     public void setForegroundServiceEnabled(boolean enabled) { this.foregroundServiceEnabled = enabled; autoSave(); }
 
+
     public boolean isDiscordRpcEnabled() { return discordRpcEnabled; }
     public void setDiscordRpcEnabled(boolean enabled) { this.discordRpcEnabled = enabled; autoSave(); }
+    public boolean isLowerTouchLatencyEnabled() { return lowerTouchLatencyEnabled; }
+    public void setLowerTouchLatencyEnabled(boolean enabled) { this.lowerTouchLatencyEnabled = enabled; autoSave(); }
 
     public boolean isDiscordRichPresenceEnabled() { return discordRichPresenceEnabled; }
     public void setDiscordRichPresenceEnabled(boolean enabled) { this.discordRichPresenceEnabled = enabled; autoSave(); }

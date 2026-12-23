@@ -60,6 +60,27 @@ static def getVersionCodeByTimestamp() {
     return 2147483647
 }
 
+def gxcoreBundle = providers.gradleProperty('levi.gxcoreBundle')
+        .orElse(providers.environmentVariable('LEVI_GXCORE_BUNDLE'))
+def stagedJniLibraries = layout.buildDirectory.dir('generated/launcher-jni')
+if (gxcoreBundle.isPresent()) {
+    def bundle = rootProject.file(gxcoreBundle.get())
+    if (!bundle.isFile()) {
+        throw new GradleException("Packed libgxcore.so was not found at ${bundle}")
+    }
+    def stageLauncherJniLibraries = tasks.register('stageLauncherJniLibraries', Sync) {
+        into(stagedJniLibraries)
+        from('src/main/jniLibs') {
+            exclude '**/libgxcore.so', '**/libMediaDecoders_Android.so', '**/libmaesdk.so'
+        }
+        into('arm64-v8a') {
+            from(bundle)
+            rename { 'libgxcore.so' }
+        }
+    }
+    tasks.named('preBuild').configure { dependsOn(stageLauncherJniLibraries) }
+}
+
 android {
     namespace 'org.levimc.launcher'
     compileSdkVersion 36
@@ -74,10 +95,6 @@ android {
         buildConfigField "String", "CURSEFORGE_API_KEY", "\"${localProperties.getProperty('curseforge.api_key', '\$2a\$10\$bL4bIL5pUWqfcO7KQtnMReakwtfHbNKh6v1uTpKlzhwoueEJQnPnm')}\""
         buildConfigField 'boolean', 'SKIP_PLAY_STORE_CHECK', 'false'
         buildConfigField "String", "DISCORD_CLIENT_ID", "\"${localProperties.getProperty('discord.client_id', '')}\""
-        ndk {
-            //noinspection ChromeOsAbiSupport
-            abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64'
-        }
         externalNativeBuild {
             cmake {
                 arguments "-DANDROID_STL=c++_shared"
@@ -87,10 +104,16 @@ android {
 
     flavorDimensions += 'architecture'
     productFlavors {
-        arm {
+        arm64 {
             dimension 'architecture'
             ndk {
-                abiFilters 'arm64-v8a', 'armeabi-v7a'
+                abiFilters 'arm64-v8a'
+            }
+        }
+        armv7 {
+            dimension 'architecture'
+            ndk {
+                abiFilters 'armeabi-v7a'
             }
         }
         x86_64 {
@@ -100,15 +123,6 @@ android {
             ndk {
                 abiFilters 'x86_64'
             }
-        }
-    }
-
-    splits {
-        abi {
-            enable true
-            reset()
-            include 'arm64-v8a', 'armeabi-v7a', 'x86_64'
-            universalApk false
         }
     }
 
@@ -126,6 +140,9 @@ android {
     sourceSets {
         main {
             assets.srcDirs += rootProject.file('resources')
+            if (gxcoreBundle.isPresent()) {
+                jniLibs.setSrcDirs([stagedJniLibraries])
+            }
         }
     }
     buildTypes {
@@ -182,6 +199,7 @@ android {
     packagingOptions {
         jniLibs {
             useLegacyPackaging = true
+            excludes += ["**/libMediaDecoders_Android.so", "**/libmaesdk.so"]
             keepDebugSymbols += [
                     "**/libpreloader.so",
                     "**/libgxcore.so",
@@ -226,6 +244,7 @@ dependencies {
     implementation libs.firebase.analytics
     implementation libs.firebase.crashlytics
     implementation libs.firebase.crashlytics.ndk
+    implementation libs.firebase.messaging
     implementation libs.core.splashscreen
     implementation libs.appcompat
     implementation libs.conscrypt.android

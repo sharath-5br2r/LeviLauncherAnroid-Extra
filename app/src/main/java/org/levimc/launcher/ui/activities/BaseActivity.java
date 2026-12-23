@@ -1,7 +1,9 @@
 package org.levimc.launcher.ui.activities;
 
 import android.content.Context;
+import android.content.BroadcastReceiver;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.content.res.Resources;
@@ -30,8 +32,15 @@ import org.levimc.launcher.R;
 import org.levimc.launcher.core.auth.MsftAccountStore;
 import org.levimc.launcher.core.auth.MsftAuthManager;
 import org.levimc.launcher.ui.widget.LauncherPopup;
+import org.levimc.launcher.ui.widget.SnowfallView;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.RequestManager;
+
+import org.levimc.launcher.core.minecraft.LauncherRestartActivity;
+import org.levimc.launcher.core.news.NewsFeed;
+import org.levimc.launcher.core.news.NewsRepository;
+import org.levimc.launcher.core.news.NewsState;
+
 import org.levimc.launcher.ui.animation.DynamicAnim;
 import org.levimc.launcher.util.AccountTextUtils;
 import org.levimc.launcher.util.AmoledContext;
@@ -44,6 +53,7 @@ import android.graphics.Typeface;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 
+import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -57,10 +67,45 @@ public class BaseActivity extends AppCompatActivity {
     private int appliedPersonalizationGeneration = -1;
     private int appliedBackgroundEffectGeneration = -1;
     private boolean navBarInjected = false;
+
+    private static final long SNOWFALL_INITIAL_TIME_MS = -650L;
+    private static boolean homeScreenOpened;
+    private static long snowfallElapsedTime = SNOWFALL_INITIAL_TIME_MS;
+    private boolean snowfallClockRegistered;
+    private boolean snowfallPageResumed;
+    private SnowfallView snowfallView;
+    private final BroadcastReceiver snowfallClockReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            refreshSeasonalSnowfall();
+        }
+    };
+    private final Handler scheduleHandler = new Handler(Looper.getMainLooper());
+    private final Runnable scheduleCheck = new Runnable() {
+        @Override
+        public void run() {
+            if (new ThemeManager(BaseActivity.this).refreshScheduledMode()) {
+                recreate();
+                return;
+            }
+            scheduleHandler.postDelayed(this, 60_000L);
+        }
+    };
+
+    /** Page classes alive in the task, so breadcrumbs only jump to pages that can be restored. */
+
     private static final Set<Class<?>> sLivePages = new HashSet<>();
     private boolean navAccountSwitching;
     private RequestManager navAvatarRequests;
     private final ExecutorService navAccountExecutor = Executors.newSingleThreadExecutor();
+    private boolean newsReceiverRegistered;
+    private final BroadcastReceiver newsReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            refreshNewsBadge();
+            onNewsChanged();
+        }
+    };
     @Override
     protected void attachBaseContext(Context newBase) {
         String languageCode = LanguageManager.getSavedLanguage(newBase);
@@ -151,11 +196,55 @@ public class BaseActivity extends AppCompatActivity {
     private void applyPersonalization() {
         PersonalizationManager pm = new PersonalizationManager(this);
         pm.applyToActivity(this);
+        if (snowfallClockRegistered) refreshSeasonalSnowfall();
     }
 
     protected boolean shouldSkipNavBar() {
         return false;
     }
+
+
+    protected void onSnowfallSeasonChanged(boolean inSeason) {
+    }
+
+    protected final void refreshSeasonalSnowfall() {
+        boolean inSeason = PersonalizationManager.isSnowfallSeason(LocalDate.now());
+        onSnowfallSeasonChanged(inSeason);
+        if (!inSeason || !snowfallClockRegistered || !homeScreenOpened) {
+            removeSnowfall();
+            if (!inSeason) snowfallElapsedTime = SNOWFALL_INITIAL_TIME_MS;
+            return;
+        }
+        PersonalizationManager pm = new PersonalizationManager(this);
+        if (!pm.isDarkMode(this) || !pm.isSnowfallEnabled()) {
+            removeSnowfall();
+            return;
+        }
+        ViewGroup content = findViewById(android.R.id.content);
+        if (content == null) return;
+        if (snowfallView == null || snowfallView.getParent() != content) {
+            removeSnowfall();
+            snowfallView = new SnowfallView(this, snowfallElapsedTime);
+            content.addView(snowfallView, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        }
+        if (snowfallPageResumed) snowfallView.startAnimation(snowfallElapsedTime);
+    }
+
+    private void pauseSnowfall() {
+        if (snowfallView != null && snowfallView.isAnimating()) {
+            snowfallElapsedTime = snowfallView.pauseAnimation();
+        }
+    }
+
+    private void removeSnowfall() {
+        if (snowfallView == null) return;
+        pauseSnowfall();
+        if (snowfallView.getParent() instanceof ViewGroup parent) parent.removeView(snowfallView);
+        snowfallView = null;
+    }
+
+    /** Full-screen pages without the shell (splash, game loading) draw edge to edge on purpose. */
 
     protected boolean avoidsCutoutWithoutShell() {
         return !(this instanceof SplashActivity);
@@ -218,6 +307,13 @@ public class BaseActivity extends AppCompatActivity {
             DynamicAnim.applyPressScale(avatarContainer);
         }
 
+        View news = findViewById(R.id.nav_news_container);
+        if (news != null) {
+            news.setOnClickListener(v -> {
+                if (!(this instanceof NewsActivity)) startActivity(new Intent(this, NewsActivity.class));
+            });
+        }
+
         bindNavTab(R.id.nav_tab_launch, MainActivity.class);
         bindNavTab(R.id.nav_tab_download, GameDownloadActivity.class);
         bindNavTab(R.id.nav_tab_instances, InstancesActivity.class);
@@ -226,6 +322,7 @@ public class BaseActivity extends AppCompatActivity {
         bindNavTab(R.id.nav_tab_settings, SettingsActivity.class);
 
         refreshNavAccountUI();
+        refreshNewsBadge();
     }
 
     private void bindNavTab(int id, Class<? extends android.app.Activity> page) {
@@ -244,10 +341,20 @@ public class BaseActivity extends AppCompatActivity {
     private void refreshHistoryButtons() {
         View back = findViewById(R.id.nav_back_button);
         if (back != null) {
-            boolean canBack = !isTaskRoot();
+            boolean canBack = !isTaskRoot() || exitsFromTaskRoot();
             back.setEnabled(canBack);
             back.setAlpha(canBack ? 1f : 0.35f);
         }
+    }
+
+    /**
+     * Whether back on the root of the task means something on this screen.
+     *
+     * The home screen answers it with the exit confirmation, so its header button
+     * stays live instead of sitting greyed out while the gesture still works.
+     */
+    protected boolean exitsFromTaskRoot() {
+        return false;
     }
 
     private void styleNavTab(@Nullable View view, boolean active) {
@@ -266,6 +373,28 @@ public class BaseActivity extends AppCompatActivity {
         android.util.TypedValue ripple = new android.util.TypedValue();
         getTheme().resolveAttribute(android.R.attr.selectableItemBackground, ripple, true);
         tab.setBackgroundResource(ripple.resourceId);
+    }
+
+    private void refreshNewsBadge() {
+        if (!navBarInjected) return;
+        NewsRepository.loadCached(this, (feed, error) -> applyNewsBadge(feed));
+        NewsRepository.refreshIfStale(this, (feed, error) -> applyNewsBadge(feed));
+    }
+
+    private void applyNewsBadge(NewsFeed feed) {
+        if (isFinishing() || isDestroyed()) return;
+        int unread = NewsState.getUnreadCount(this, feed);
+        View badge = findViewById(R.id.nav_news_badge);
+        View container = findViewById(R.id.nav_news_container);
+        if (badge != null) badge.setVisibility(unread > 0 ? View.VISIBLE : View.GONE);
+        if (container != null) {
+            container.setContentDescription(unread > 0
+                    ? getString(R.string.news_unread_description, unread)
+                    : getString(R.string.news_title));
+        }
+    }
+
+    protected void onNewsChanged() {
     }
 
     public void markPersonalizationApplied() {
@@ -371,6 +500,32 @@ public class BaseActivity extends AppCompatActivity {
     }
 
     @Override
+
+    protected void onStart() {
+        super.onStart();
+        if (!newsReceiverRegistered) {
+            ContextCompat.registerReceiver(
+                    this,
+                    newsReceiver,
+                    new IntentFilter(NewsState.ACTION_NEWS_CHANGED),
+                    ContextCompat.RECEIVER_NOT_EXPORTED
+            );
+            newsReceiverRegistered = true;
+        }
+        if (!(this instanceof SplashActivity) && !(this instanceof LauncherRestartActivity)
+                && !snowfallClockRegistered) {
+            if (this instanceof MainActivity) homeScreenOpened = true;
+            IntentFilter clockChanges = new IntentFilter(Intent.ACTION_DATE_CHANGED);
+            clockChanges.addAction(Intent.ACTION_TIME_CHANGED);
+            clockChanges.addAction(Intent.ACTION_TIMEZONE_CHANGED);
+            ContextCompat.registerReceiver(this, snowfallClockReceiver, clockChanges, ContextCompat.RECEIVER_NOT_EXPORTED);
+            snowfallClockRegistered = true;
+            refreshSeasonalSnowfall();
+        }
+    }
+
+    @Override
+
     protected void onResume() {
         super.onResume();
         int currentGen = ThemeManager.getThemeChangeGeneration();
@@ -391,16 +546,39 @@ public class BaseActivity extends AppCompatActivity {
         }
         LauncherBackgroundController.resume(this);
         refreshNavAccountUI();
+
+        refreshNewsBadge();
+        if (snowfallClockRegistered) {
+            snowfallPageResumed = true;
+            refreshSeasonalSnowfall();
+        }
+
     }
 
     @Override
     protected void onStop() {
         LauncherBackgroundController.stopped(this);
+
+        if (newsReceiverRegistered) {
+            unregisterReceiver(newsReceiver);
+            newsReceiverRegistered = false;
+        }
+        if (snowfallClockRegistered) {
+            unregisterReceiver(snowfallClockReceiver);
+            snowfallClockRegistered = false;
+        }
+        removeSnowfall();
+
         super.onStop();
     }
 
     @Override
     protected void onPause() {
+
+        scheduleHandler.removeCallbacks(scheduleCheck);
+        snowfallPageResumed = false;
+        pauseSnowfall();
+
         hideSystemUI();
         super.onPause();
     }
@@ -416,6 +594,7 @@ public class BaseActivity extends AppCompatActivity {
     public void onConfigurationChanged(Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
         getDelegate().applyDayNight();
+        if (snowfallClockRegistered) refreshSeasonalSnowfall();
         hideSystemUI();
     }
 

@@ -1,17 +1,26 @@
 package org.levimc.launcher.ui.activities
 
 import android.os.Bundle
-import android.text.Html
 import android.view.LayoutInflater
+import android.view.View
+import android.widget.CompoundButton
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.switchmaterial.SwitchMaterial
 import org.levimc.launcher.R
+import org.levimc.launcher.core.news.NewsFeed
+import org.levimc.launcher.core.news.NewsRepository
+import org.levimc.launcher.core.mods.inbuilt.manager.InbuiltModManager
+import android.text.Html
+import java.io.File
 
 class CosmosActivity : BaseActivity() {
 
     private lateinit var settingsItemsContainer: LinearLayout
+    private lateinit var manager: InbuiltModManager
 
     companion object {
         const val COSMOS_VERSION = "1.1.2"
@@ -25,14 +34,30 @@ class CosmosActivity : BaseActivity() {
             getString(R.string.cosmos_version, COSMOS_VERSION)
 
         settingsItemsContainer = findViewById(R.id.cosmos_settings_container)
+        updateUpstreamNews()
+        findViewById<MaterialButton>(R.id.cosmos_upstream_news_view_all).setOnClickListener {
+            startActivity(android.content.Intent(this, NewsActivity::class.java))
+        }
+        manager = InbuiltModManager.getInstance(this)
+
+        addSwitchItem(
+            label = "Cosmos in-game news",
+            defChecked = manager.isNewsEnabled,
+            iconRes = R.drawable.ic_news,
+        ) { _, isChecked ->
+            manager.setNews(isChecked)
+            val message = if (isChecked) "Cosmos game news enabled" else "Cosmos game news disabled"
+            Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+        }
 
         val git = org.levimc.launcher.core.mods.inbuilt.cosmos.CosmosResponsesGit(this)
 
-        addButtonItem("Cosmos Database Update") {
+        addButtonItem("Check Update") {
             Toast.makeText(this, "Checking for Cosmos responses update...", Toast.LENGTH_SHORT).show()
             git.forceUpdate {
                 runOnUiThread {
                     updateChangelogUI(git)
+                    updateUpstreamNews()
                     val tagName = git.tagName
                     val msg = if (!tagName.isNullOrEmpty()) {
                         "Cosmos responses up-to-date ($tagName)!"
@@ -44,7 +69,29 @@ class CosmosActivity : BaseActivity() {
             }
         }
 
+        addButtonItem("Reset News Data") {
+            resetNewsData()
+        }
+
         updateChangelogUI(git)
+    }
+
+    private fun updateUpstreamNews() {
+        val render = object : NewsRepository.Callback {
+            override fun onResult(feed: NewsFeed?, error: Throwable?) {
+                val item = feed?.items?.firstOrNull()
+                findViewById<TextView>(R.id.tv_upstream_news_title).text =
+                    item?.title?.takeIf { it.isNotBlank() } ?: "No upstream news available."
+                findViewById<TextView>(R.id.tv_upstream_news_body).text =
+                    item?.summary?.takeIf { it.isNotBlank() }.orEmpty()
+            }
+        }
+        NewsRepository.loadCached(this, render)
+        NewsRepository.refreshIfStale(this, render)
+    }
+
+    override fun onNewsChanged() {
+        updateUpstreamNews()
     }
 
     private fun updateChangelogUI(git: org.levimc.launcher.core.mods.inbuilt.cosmos.CosmosResponsesGit) {
@@ -67,6 +114,52 @@ class CosmosActivity : BaseActivity() {
         }
     }
 
+
+    private fun resetNewsData() {
+        val customJsonsDir = File(filesDir, "customJsons")
+        val miscDir = File(filesDir, "misc")
+
+        val newsFile = File(customJsonsDir, "News.json")
+        val newsHistoryFile = File(miscDir, "NewsHistory.json")
+
+        var deletedNews = false
+        var deletedHistory = false
+
+        if (newsFile.exists()) {
+            deletedNews = newsFile.delete()
+        }
+        if (newsHistoryFile.exists()) {
+            deletedHistory = newsHistoryFile.delete()
+        }
+
+        if (deletedNews || deletedHistory) {
+            Toast.makeText(this, "News cache successfully cleared!", Toast.LENGTH_SHORT).show()
+        } else {
+            Toast.makeText(this, "No local news data found to clear.", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun addSwitchItem(
+        label: String,
+        defChecked: Boolean,
+        iconRes: Int? = null,
+        listener: ((CompoundButton, Boolean) -> Unit)?
+    ) {
+        val ll = LayoutInflater.from(this)
+            .inflate(R.layout.item_settings_switch, settingsItemsContainer, false)
+        ll.findViewById<TextView>(R.id.tv_title).text = label
+
+        val iv = ll.findViewById<ImageView>(R.id.iv_icon)
+        if (iconRes != null) {
+            iv.setImageResource(iconRes)
+            iv.visibility = View.VISIBLE
+        }
+
+        val sw = ll.findViewById<SwitchMaterial>(R.id.switch_value)
+        sw.isChecked = defChecked
+        listener?.let { sw.setOnCheckedChangeListener(it) }
+        settingsItemsContainer.addView(ll)
+    }
 
     private fun addButtonItem(label: String, onClick: () -> Unit) {
         val button = MaterialButton(this).apply {

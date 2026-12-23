@@ -8,7 +8,7 @@
 
 <resources>
     <!-- Common -->
-    <string name="app_name">LeviLauncherAndroid-Extra</string>
+    <string name="app_name">LeviLauncher</string>
     <string name="minecraft">Minecraft</string>
     <string name="launch">Luncurkan</string>
     <string name="beta_badge">Beta</string>
@@ -20,7 +20,6 @@
     <!-- Mods -->
     <string name="mods_title">Mod (%d)</string>
     <string name="mods_section_title">Mod</string>
-    <string name="external_mods_label">Mods Eksternal</string>
     <string name="inbuilt_mods_label">Mods Bawaan</string>
     <string name="manage_mods">Kelola Mods</string>
     <string name="no_mods_found">Tidak Ada Mods Yang ditemukan</string>
@@ -31,6 +30,7 @@
     <!-- About -->
     <string name="about_title">☕ Tentang</string>
     <string name="copyright">©2024–2026 LeviMC. Seluruh hak cipta dilindungi.</string>
+    <string name="font_license">Aplikasi ini menggunakan font Misans..</string>
     <string name="about_footer_github">GitHub: https://github.com/LiteLDev/LeviLauncher-Android</string>
     <string name="quick_actions_title">Tindakan Cepat</string>
     <string name="content_mgmt_section_title">Manajemen Konten</string>
@@ -125,6 +125,7 @@
     <string name="preloader_sigs_update">Perbarui data runtime</string>
     <string name="preloader_sigs_updating">Memperbarui…</string>
     <string name="preloader_sigs_update_success">Data runtime diperbarui</string>
+    <string name="preloader_sigs_already_current">Data runtime sudah versi terbaru</string>
     <string name="preloader_sigs_update_failed">Gagal memperbarui data runtime: %1$s</string>
     <string name="preloader_sigs_no_remote_url">URL pembaruan data runtime belum dikonfigurasi</string>
 
@@ -145,9 +146,15 @@
     <string name="delete_account_confirm">Yakin ingin menghapus akun ini?</string>
 
 
+    <string name="new_version_found">Versi baru ditemukan: %1$s</string>
+    <string name="update_question">Apakah Anda ingin mengunduh dan menginstal versi terbaru?</string>
+    <string name="download_update">Unduh Pembaruan</string>
+    <string name="ignore_this_version">Abaikan versi ini</string>
+    <string name="update_progress">Kemajuan pengunduhan: %1$d%%</string>
     <string name="update_failed">Pengunduhan gagal: %1$s</string>
     <string name="install_failed">Tidak dapat menginstal pembaruan: %1$s</string>
     <string name="already_latest_version">Sudah versi terbaru (%1$s)</string>
+    <string name="version_ignored">Versi ini telah diabaikan.</string>
     <string name="downloading_update">Mengunduh pembaruan…</string>
 
     <string name="repair_libs_in_progress">Memperbaiki file perpustakaan game…</string>
@@ -173,8 +180,8 @@
 
     <string name="error_no_browser">Tidak ada peramban yang tersedia.</string>
     <!-- License & Security -->
-    <string name="eula_title">Perjanjian lisensi LeviLauncherAndroid-Extra</string>
-    <string name="eula_message"><b>Selamat datang di LeviLauncherAndroid-Extra</b>\n\nBy using this software you agree to:\n\n• This is an <b>unofficial</b> Minecraft launcher\n• You must own a <b>licensed</b> copy of Minecraft\n• Any form of piracy or cheating is prohibited\n• Mods/resource packs are used at your own risk\n• Not affiliated with Mojang/Microsoft\n\nContinued use constitutes agreement</string>
+    <string name="eula_title">Perjanjian lisensi LeviLauncher</string>
+    <string name="eula_message"><b>Selamat datang di LeviLauncher</b>\n\nBy using this software you agree to:\n\n• This is an <b>unofficial</b> Minecraft launcher\n• You must own a <b>licensed</b> copy of Minecraft\n• Any form of piracy or cheating is prohibited\n• Mods/resource packs are used at your own risk\n• Not affiliated with Mojang/Microsoft\n\nContinued use constitutes agreement</string>
     <string name="eula_agree">Terima</string>
     <string name="eula_exit">Tolak</string>
 
@@ -231,7 +238,7 @@
     <string name="instance_delete_confirm_title">Hapus Instans</string>
     <string name="instance_delete_confirm_msg">Apakah Anda yakin ingin menghapus instans ini? Semua data, termasuk dunia, akan dihapus permanen.</string>
     <string name="instance_backup_title">Cadangkan Instans</string>
-    <string name="instance_backup_desc">Buat cadangan lengkap instans ini di Download/LeviLauncher Modder/Backups.</string>
+    <string name="instance_backup_desc">Buat cadangan lengkap instans ini di Download/LeviLauncher/Backups.</string>
     <string name="instance_backup_button">Cadangkan Instans</string>
     <string name="instance_backup_confirm_message">Buat cadangan lengkap instans ini sekarang? Tutup Minecraft terlebih dahulu jika sedang berjalan agar file tidak berubah selama pencadangan.</string>
     <string name="instance_backup_in_progress">Mencadangkan instans…</string>
@@ -401,6 +408,9 @@
     </plurals>
 
     <!-- Play Store Validation -->
+    <string name="minecraft_playstore_required_title">Versi Play Store Diperlukan</string>
+    <string name="minecraft_playstore_required_message">Peluncur ini hanya berfungsi dengan aplikasi Minecraft resmi dari Google Play Store. Silakan instal versi Play Store untuk melanjutkan.</string>
+    <string name="buy_minecraft">Dapatkan Minecraft Di Play Store</string>
     <string name="minecraft_not_installed_title">Minecraft Belum Terinstal</string>
     <string name="minecraft_not_installed_message">Minecraft belum terpasang di perangkat Anda. Silakan instal dari Google Play Store untuk menggunakan peluncur ini.</string>
     <string name="install_minecraft">Instal Minecraft</string>
@@ -411,42 +421,6 @@
     <string name="total_mods">Total mod:</string>
     <string name="enabled_mods">Aktif:</string>
     <string name="add_mod">Tambahkan Mod</string>
-    <string name="external_mods">Mod Eksternal</string>
-    <string name="external_mods_subtitle">Mod komunitas untuk Minecraft %1$s</string>
-    <string name="external_mods_no_version">Pilih versi Minecraft sebelum memasang mod</string>
-    <string name="external_mods_search_hint">Cari mod, pembuat, atau versi…</string>
-    <string name="external_mods_compatible_only">Hanya yang kompatibel</string>
-    <string name="external_mods_all_versions">Semua versi Minecraft</string>
-    <string name="external_mods_sort_newest">Terbaru</string>
-    <string name="external_mods_sort_name">Nama A–Z</string>
-    <string name="external_mods_empty">Tidak ada mod yang cocok dengan filter ini</string>
-    <string name="external_mods_load_failed">Tidak dapat menyegarkan katalog. Menampilkan salinan yang tersimpan.</string>
-    <string name="external_mods_refresh">Segarkan katalog</string>
-    <string name="external_mods_refreshed">Katalog disegarkan</string>
-    <string name="external_mods_join_discord">Gabung Discord Komunitas</string>
-    <string name="external_mods_discord_open_failed">Tidak ada aplikasi yang dapat membuka undangan Discord</string>
-    <string name="external_mods_download">Mengunduh %1$s</string>
-    <string name="external_mods_choose_download">Pilih unduhan</string>
-    <string name="external_mods_download_file">Mod %1$s • %2$s</string>
-    <string name="external_mods_verification_failed">Verifikasi unduhan gagal</string>
-    <string name="external_mods_importing">Mengimpor mod…</string>
-    <string name="external_mods_installed">%1$s terpasang</string>
-    <string name="external_mods_install_failed">Tidak dapat memasang %1$s: %2$s</string>
-    <string name="external_mods_open_failed">Tidak ada browser yang dapat membuka unduhan ini</string>
-    <string name="external_mods_direct_download">Unduhan langsung</string>
-    <string name="external_mods_ad_download">Unduhan dengan iklan</string>
-    <string name="external_mods_external_link">Tautan eksternal</string>
-    <string name="external_mods_open_link">Buka Tautan</string>
-    <string name="external_mods_external_dialog_title">Unduhan Eksternal</string>
-    <string name="external_mods_ad_dialog_title">Unduhan dengan Iklan</string>
-    <string name="external_mods_external_dialog_message">%1$s menggunakan halaman unduhan di luar LeviLauncherAndroid-Extra.\n\n1. Ketuk Buka Tautan dan unduh file .levipack atau .so.\n2. Kembali ke LeviLauncherAndroid-Extra dan buka Mod.\n3. Ketuk Pindai.\n4. Ketuk Tambah di sebelah mod yang ingin Anda impor.\n\nPemindaian hanya memeriksa folder utama Unduhan. Pindahkan file ke sana jika browser menyimpannya di tempat lain.</string>
-    <string name="external_mods_ad_dialog_message">%1$s menggunakan halaman unduhan dengan iklan yang dipilih oleh pengembangnya. LeviLauncherAndroid-Extra tidak mengontrol halaman tersebut atau iklannya.\n\n1. Ketuk Buka Tautan dan unduh file .levipack atau .so.\n2. Kembali ke LeviLauncherAndroid-Extra dan buka Mod.\n3. Ketuk Pindai.\n4. Ketuk Tambah di sebelah mod yang ingin Anda impor.\n\nPemindaian hanya memeriksa folder utama Unduhan. Unduh hanya file mod; jangan memasang aplikasi yang tidak terkait atau mengizinkan notifikasi.</string>
-    <string name="external_mods_by_author">oleh %1$s</string>
-    <string name="external_mods_version">Mod %1$s</string>
-    <string name="external_mods_minecraft_versions">Minecraft %1$s</string>
-    <string name="external_mods_update">Perbarui</string>
-    <string name="external_mods_installed_button">Terpasang</string>
-    <string name="external_mods_incompatible">Tidak kompatibel</string>
 
     <!-- Mod Detail -->
     <string name="mod_detail_title">Detail Mod</string>
@@ -563,9 +537,9 @@
     <string name="ms_device_code_login_desc">Buka sesi browser privat dengan kode perangkat yang sudah terisi.</string>
     <string name="ms_webview_login">Buka masuk tertanam</string>
     <string name="ms_webview_option_title">WebView Tertanam</string>
-    <string name="ms_webview_login_desc">Masuk tanpa meninggalkan LeviLauncherAndroid-Extra. Gunakan saat alur browser tidak tersedia.</string>
+    <string name="ms_webview_login_desc">Masuk tanpa meninggalkan LeviLauncher. Gunakan saat alur browser tidak tersedia.</string>
     <string name="ms_device_code_title">Masuk dengan Kode Perangkat</string>
-    <string name="ms_device_code_instructions">Buka halaman masuk perangkat Microsoft, masukkan kode ini, lalu setujui akses. LeviLauncherAndroid-Extra akan menyelesaikannya secara otomatis.</string>
+    <string name="ms_device_code_instructions">Buka halaman masuk perangkat Microsoft, masukkan kode ini, lalu setujui akses. LeviLauncher akan menyelesaikannya secara otomatis.</string>
     <string name="ms_device_code_label">Kode perangkat Microsoft</string>
     <string name="ms_device_code_requesting">Meminta kode aman…</string>
     <string name="ms_device_code_waiting_code">--------</string>
@@ -579,7 +553,7 @@
     <string name="ms_device_code_copied">Kode disalin</string>
     <string name="ms_device_code_open_browser">Buka masuk Microsoft</string>
     <string name="ms_device_code_step_title">Selesaikan proses masuk di browser Anda</string>
-    <string name="ms_device_code_browser_note">LeviLauncherAndroid-Extra membuka browser default Anda dalam sesi privat, mengisi kode secara otomatis, dan meminta proses masuk Microsoft yang baru.</string>
+    <string name="ms_device_code_browser_note">LeviLauncher membuka browser default Anda dalam sesi privat, mengisi kode secara otomatis, dan meminta proses masuk Microsoft yang baru.</string>
     <string name="ms_choose_other_method">Metode lain</string>
     <string name="ms_no_browser">Tidak ada browser yang tersedia di perangkat ini.</string>
     <string name="ms_default_browser_no_private_mode">Browser default Anda tidak mendukung masuk secara privat. Perbarui browser atau gunakan login WebView.</string>
@@ -592,14 +566,14 @@
     <string name="ms_active_badge">Aktif</string>
     <string name="ms_account_subtitle_format">ID Pengguna: %1$s • Diperbarui: %2$s</string>
     <string name="xbox_avatar">Avatar Xbox</string>
-    <string name="launcher_managed_mc_login">Masuk ke Minecraft menggunakan LeviLauncherAndroid-Extra</string>
+    <string name="launcher_managed_mc_login">Masuk ke Minecraft menggunakan LeviLauncher</string>
     <string name="dialog_title_login_required">Login diperlukan</string>
     <string name="dialog_message_login_required">Login yang dikelola oleh launcher diaktifkan, tetapi belum ada akun yang masuk. Buka Akun untuk masuk.</string>
     <string name="go_to_accounts">Akun</string>
     <string name="disable_launcher_login_and_continue">Tutup</string>
 
     <string name="ms_feature_disabled_title">Fitur Dinonaktifkan</string>
-    <string name="ms_feature_disabled_desc">Aktifkan “Masuk ke Minecraft dengan LeviLauncherAndroid-Extra” di Pengaturan untuk mengelola akun Microsoft.</string>
+    <string name="ms_feature_disabled_desc">Aktifkan “Masuk ke Minecraft dengan LeviLauncher” di Pengaturan untuk mengelola akun Microsoft.</string>
     <string name="ms_activated">Diaktifkan</string>
 
     <!-- Popup labels -->
@@ -608,6 +582,8 @@
     <!-- Crash & Diagnostics -->
     <string name="crash_title">Aplikasi mengalami kerusakan.</string>
     <string name="crash_upload">Unggah laporan kerusakan</string>
+    <string name="discord_rich_presence">Discord Rich Presence</string>
+    <string name="discord_rich_presence_desc">Tampilkan aktivitas launcher, versi Minecraft, dan waktu bermain di Discord</string>
     <string name="crash_details_title">Detail kerusakan</string>
     <string name="crash_back_to_main">Kembali ke Beranda</string>
     <string name="crash_share_log">Bagikan Log</string>
@@ -893,25 +869,25 @@
     <string name="vanilla_prefix">Vanilla %s</string>
 
     <string name="about_page_title">Tentang</string>
-    <string name="about_subtitle">LeviLauncherAndroid-Extra — Launcher Minecraft Bedrock Modern</string>
+    <string name="about_subtitle">LeviLauncher — Launcher Minecraft Bedrock Modern</string>
     <string name="about_authors_title">👥 Penulis &amp; Pemelihara</string>
     <string name="about_author_name">DreamGuXiang</string>
     <string name="about_author_badge">Penulis</string>
-    <string name="about_author_role">Penulis LeviLauncherAndroid-Extra</string>
+    <string name="about_author_role">Penulis LeviLauncher</string>
     <string name="about_afdian">Afdian</string>
     <string name="about_patreon">Patreon</string>
     <string name="about_source_title">Kode Sumber &amp; Open Source</string>
-    <string name="about_github_repo">GitHub · LeviLauncherAndroid-Extra</string>
+    <string name="about_github_repo">GitHub · LeviLauncher</string>
     <string name="about_github_org">LiteLDev</string>
     <string name="about_license_note">Lihat LICENSE di repositori untuk detail lisensi.</string>
     <string name="about_contribute_title">Berkontribusi</string>
-    <string name="about_contribute_desc">Kontribusi melalui Issues atau Pull Requests dipersilakan untuk meningkatkan LeviLauncherAndroid-Extra.</string>
+    <string name="about_contribute_desc">Kontribusi melalui Issues atau Pull Requests dipersilakan untuk meningkatkan LeviLauncher.</string>
     <string name="about_issues">Laporkan masalah</string>
     <string name="about_star_fork">Bintang / Fork</string>
 
     <string-array name="launcher_tips">
         <item>Pengaturan memungkinkan Anda menyesuaikan tema, warna, latar belakang, dan opsi tampilan lain agar sesuai dengan setup Anda.</item>
-        <item>LeviLauncherAndroid-Extra bersifat open source. Gunakan GitHub issues untuk melaporkan masalah launcher atau menyarankan perbaikan.</item>
+        <item>LeviLauncher bersifat open source. Gunakan GitHub issues untuk melaporkan masalah launcher atau menyarankan perbaikan.</item>
         <item>Gunakan dropdown versi untuk mengganti instans saat ini dengan cepat.</item>
         <item>Apakah ada yang benar-benar membaca ini?</item>
         <item>Anda dapat menyeret mod untuk mengubah prioritas pemuatannya.</item>
@@ -925,7 +901,6 @@
         <item>Ubah ikon instans dari pengaturannya.</item>
         <item>Beri bintang pada modul di menu mod agar mudah ditemukan di Favorit.</item>
         <item>Seret judul menu mod untuk memindahkannya, atau sudut kanan bawahnya untuk mengubah ukuran.</item>
-        <item>Gunakan Hanya yang kompatibel di Mod eksternal untuk memfilter versi Minecraft Anda.</item>
         <item>Cadangkan dunia Anda sebelum mengedit data NBT-nya.</item>
     </string-array>
     <!-- Personalization -->
@@ -1066,6 +1041,22 @@
     <string name="mod_config_hotbar_slot_enabled">Tampilkan slot hotbar %1$d</string>
     <string name="mod_config_hotbar_slot_size">Ukuran slot hotbar %1$d (dp)</string>
     <string name="mod_config_hotbar_slot_opacity">Opasitas slot hotbar %1$d</string>
+    <!-- Changelog & News -->
+    <string name="changelog_title">Yang baru</string>
+    <string name="changelog_version">LeviLauncher %1$s</string>
+    <string name="changelog_continue">Lanjutkan</string>
+    <string name="news_title">Berita launcher</string>
+    <string name="news_subtitle">Pembaruan, pengumuman, dan pemberitahuan penting dari tim LeviLauncher.</string>
+    <string name="news_enable_notifications">Aktifkan notifikasi</string>
+    <string name="news_refresh">Segarkan berita</string>
+    <string name="news_empty">Belum ada berita yang diterbitkan.</string>
+    <string name="news_read_more">Baca selengkapnya</string>
+    <string name="news_important">Penting</string>
+    <string name="news_refreshed">Berita diperbarui</string>
+    <string name="news_refresh_failed">Tidak dapat menyegarkan. Menampilkan berita yang tersimpan.</string>
+    <string name="news_unread_description">Berita launcher, %1$d belum dibaca</string>
+    <string name="news_notification_channel">Berita launcher</string>
+    <string name="news_notification_channel_description">Pengumuman dan pemberitahuan penting baru dari LeviLauncher</string>
     <string name="mod_config_category_slots">Slot</string>
     <string name="mod_config_category_appearance">Tampilan</string>
     <string name="mod_config_category_behavior">Perilaku</string>
@@ -1112,5 +1103,83 @@
     <string name="bg_media_import_failed">Tidak dapat memuat latar belakang ini. Pilih foto atau GIF yang didukung.</string>
     <string name="bg_media_blur_unavailable">Android 12+</string>
     <string name="screenshot_saved">Tangkapan layar disimpan</string>
-    <string name="backup_select_downloads">Pilih folder Download untuk menyimpan cadangan di Download/LeviLauncher Modder/Backups.</string>
+    <string name="backup_select_downloads">Pilih folder Download untuk menyimpan cadangan di Download/LeviLauncher/Backups.</string>
+
+    <!-- Retained fork resources -->
+    <string name="external_mods_label">Mods Eksternal</string>
+    
+    <string name="external_mods">Mod Eksternal</string>
+    
+    <string name="external_mods_subtitle">Mod komunitas untuk Minecraft %1$s</string>
+    
+    <string name="external_mods_no_version">Pilih versi Minecraft sebelum memasang mod</string>
+    
+    <string name="external_mods_search_hint">Cari mod, pembuat, atau versi…</string>
+    
+    <string name="external_mods_compatible_only">Hanya yang kompatibel</string>
+    
+    <string name="external_mods_all_versions">Semua versi Minecraft</string>
+    
+    <string name="external_mods_sort_newest">Terbaru</string>
+    
+    <string name="external_mods_sort_name">Nama A–Z</string>
+    
+    <string name="external_mods_empty">Tidak ada mod yang cocok dengan filter ini</string>
+    
+    <string name="external_mods_load_failed">Tidak dapat menyegarkan katalog. Menampilkan salinan yang tersimpan.</string>
+    
+    <string name="external_mods_refresh">Segarkan katalog</string>
+    
+    <string name="external_mods_refreshed">Katalog disegarkan</string>
+    
+    <string name="external_mods_join_discord">Gabung Discord Komunitas</string>
+    
+    <string name="external_mods_discord_open_failed">Tidak ada aplikasi yang dapat membuka undangan Discord</string>
+    
+    <string name="external_mods_download">Mengunduh %1$s</string>
+    
+    <string name="external_mods_choose_download">Pilih unduhan</string>
+    
+    <string name="external_mods_download_file">Mod %1$s • %2$s</string>
+    
+    <string name="external_mods_verification_failed">Verifikasi unduhan gagal</string>
+    
+    <string name="external_mods_importing">Mengimpor mod…</string>
+    
+    <string name="external_mods_installed">%1$s terpasang</string>
+    
+    <string name="external_mods_install_failed">Tidak dapat memasang %1$s: %2$s</string>
+    
+    <string name="external_mods_open_failed">Tidak ada browser yang dapat membuka unduhan ini</string>
+    
+    <string name="external_mods_direct_download">Unduhan langsung</string>
+    
+    <string name="external_mods_ad_download">Unduhan dengan iklan</string>
+    
+    <string name="external_mods_external_link">Tautan eksternal</string>
+    
+    <string name="external_mods_open_link">Buka Tautan</string>
+    
+    <string name="external_mods_external_dialog_title">Unduhan Eksternal</string>
+    
+    <string name="external_mods_ad_dialog_title">Unduhan dengan Iklan</string>
+    
+    <string name="external_mods_external_dialog_message">%1$s menggunakan halaman unduhan di luar LeviLauncherAndroid-Extra.\n\n1. Ketuk Buka Tautan dan unduh file .levipack atau .so.\n2. Kembali ke LeviLauncherAndroid-Extra dan buka Mod.\n3. Ketuk Pindai.\n4. Ketuk Tambah di sebelah mod yang ingin Anda impor.\n\nPemindaian hanya memeriksa folder utama Unduhan. Pindahkan file ke sana jika browser menyimpannya di tempat lain.</string>
+    
+    <string name="external_mods_ad_dialog_message">%1$s menggunakan halaman unduhan dengan iklan yang dipilih oleh pengembangnya. LeviLauncherAndroid-Extra tidak mengontrol halaman tersebut atau iklannya.\n\n1. Ketuk Buka Tautan dan unduh file .levipack atau .so.\n2. Kembali ke LeviLauncherAndroid-Extra dan buka Mod.\n3. Ketuk Pindai.\n4. Ketuk Tambah di sebelah mod yang ingin Anda impor.\n\nPemindaian hanya memeriksa folder utama Unduhan. Unduh hanya file mod; jangan memasang aplikasi yang tidak terkait atau mengizinkan notifikasi.</string>
+    
+    <string name="external_mods_by_author">oleh %1$s</string>
+    
+    <string name="external_mods_version">Mod %1$s</string>
+    
+    <string name="external_mods_minecraft_versions">Minecraft %1$s</string>
+    
+    <string name="external_mods_update">Perbarui</string>
+    
+    <string name="external_mods_installed_button">Terpasang</string>
+    
+    <string name="external_mods_incompatible">Tidak kompatibel</string>
+
+    
+    
 </resources>

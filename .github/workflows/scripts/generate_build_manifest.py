@@ -24,63 +24,59 @@ def find_aapt():
 
 def main():
     version = os.environ["RELEASE_VERSION"]
-    filename = os.environ["APK_FILE"]
-    apk = Path(filename)
+    filenames = [name.strip() for name in os.environ.get("APK_FILES", os.environ.get("APK_FILE", "")).split(",") if name.strip()]
+    if not filenames:
+        raise ValueError("Set APK_FILES to a comma-separated list of APK paths")
     tool = find_aapt()
-    data = {}
-    if tool:
-        try:
-            output = subprocess.run([tool, "dump", "badging", str(apk)], capture_output=True,
-                                    text=True, check=False).stdout
-            patterns = {
-                "minSdk": r"(?:sdkVersion|minSdkVersion):\x27([^\x27]+)\x27",
-                "versionCode": r"versionCode=\x27([^\x27]+)\x27",
-                "densities": r"densities:\s*(.+)",
-                "nativeLibraries": r"native-code:\s*(.+)",
-            }
-            for key, pattern in patterns.items():
-                match = re.search(pattern, output)
-                if match:
-                    raw = match.group(1).strip()
-                    if key in ("densities", "nativeLibraries"):
-                        data[key] = [item.strip("\x27\"") for item in raw.split() if item.strip("\x27\"")]
-                    else:
-                        data[key] = raw
-        except Exception as e:
-            print(f"aapt dump execution failed: {e}")
-
-    # Fallback to inspecting APK zip directly if aapt did not extract nativeLibraries
-    if "nativeLibraries" not in data or not data["nativeLibraries"]:
-        try:
-            if zipfile.is_zipfile(str(apk)):
-                with zipfile.ZipFile(str(apk), "r") as z:
-                    libs = set()
-                    for f in z.namelist():
-                        if f.startswith("lib/") and "/" in f[4:]:
-                            arch = f.split("/")[1]
-                            if arch:
-                                libs.add(arch)
-                    if libs:
-                        data["nativeLibraries"] = sorted(list(libs))
-        except Exception as e:
-            print(f"zip inspection failed: {e}")
-
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    file_data = {
-        "name": "levilaunchroid-extra", "version": version,
-        "appKey": "levilaunchroid-extra", "appName": "LeviLaunchroid Extra",
-        "arch": "all", "fileType": "APK", "brandKey": None, "brandName": None,
-        "variant": None, "subVariant": None, "packageName": "org.levimc.launcher",
-        "patchSources": [],
-        "originBuild": version, "publishedAt": now,
-    }
-    for key in ("minSdk", "versionCode", "densities", "nativeLibraries"):
-        if key in data and data[key]:
-            file_data[key] = data[key]
-    file_data = {key: value for key, value in file_data.items() if value is not None and value != []}
+    files = {}
+    for filename in filenames:
+        apk = Path(filename)
+        if not apk.is_file():
+            raise FileNotFoundError(f"APK does not exist: {filename}")
+        data = {}
+        if tool:
+            try:
+                output = subprocess.run([tool, "dump", "badging", str(apk)], capture_output=True,
+                                        text=True, check=False).stdout
+                patterns = {
+                    "minSdk": r"(?:sdkVersion|minSdkVersion):\x27([^\x27]+)\x27",
+                    "versionCode": r"versionCode=\x27([^\x27]+)\x27",
+                    "densities": r"densities:\s*(.+)",
+                    "nativeLibraries": r"native-code:\s*(.+)",
+                }
+                for key, pattern in patterns.items():
+                    match = re.search(pattern, output)
+                    if match:
+                        raw = match.group(1).strip()
+                        if key in ("densities", "nativeLibraries"):
+                            data[key] = [item.strip("\x27\"") for item in raw.split() if item.strip("\x27\"")]
+                        else:
+                            data[key] = raw
+            except Exception as e:
+                print(f"aapt dump failed for {filename}: {e}")
+        if "nativeLibraries" not in data or not data["nativeLibraries"]:
+            try:
+                with zipfile.ZipFile(apk, "r") as z:
+                    libs = sorted({f.split("/")[1] for f in z.namelist()
+                                   if f.startswith("lib/") and "/" in f[4:]})
+                    if libs:
+                        data["nativeLibraries"] = libs
+            except Exception as e:
+                print(f"APK inspection failed for {filename}: {e}")
+        arch = next((abi for abi in ("arm64-v8a", "armeabi-v7a", "x86_64") if abi in filename), "all")
+        package_name = "org.levimc.launcher.x86_64" if arch == "x86_64" else "org.levimc.launcher"
+        file_data = {
+            "name": "levilaunchroid-extra", "version": version,
+            "appKey": "levilaunchroid-extra", "appName": "LeviLaunchroid Extra",
+            "arch": arch, "fileType": "APK", "packageName": package_name,
+            "patchSources": [], "originBuild": version, "publishedAt": now,
+        }
+        file_data.update({key: value for key, value in data.items() if value})
+        files[filename] = file_data
     manifest = {"schema": 1, "kind": "build",
                 "meta": {"build": version, "channel": "stable", "publishedAt": now},
-                "files": {filename: file_data}}
+                "files": files}
     Path("build.json").write_text(json.dumps(manifest, separators=(",", ":")) + "\n")
 
 

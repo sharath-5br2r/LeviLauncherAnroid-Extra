@@ -348,6 +348,7 @@ class MinecraftActivity : MainActivity(), PojavControlsHost {
             startInbuiltModServices()
         }
         overlayManager?.setActivityActive(true)
+        PojavControls.setActivityActive(hasWindowFocus())
     }
 
     private fun isMouseSource(source: Int): Boolean {
@@ -432,18 +433,32 @@ class MinecraftActivity : MainActivity(), PojavControlsHost {
         }
     }
 
+    private val lowerTouchLatencyEnabled: Boolean by lazy {
+        FeatureSettings.getInstance().isLowerTouchLatencyEnabled()
+    }
+
     override fun dispatchTouchEvent(event: MotionEvent): Boolean {
         if (shouldConsumeMouseMotion(event)) {
             return true
         }
 
-        if (org.levimc.launcher.core.mods.inbuilt.overlay.VirtualCursorMod.isActive()) {
-            org.levimc.launcher.core.mods.inbuilt.overlay.VirtualCursorMod.processTouchEvent(event, this)
-            return true
+        // "Lower Touch Latency" setting: ask the input system to deliver touch MOVEs as they
+        // arrive instead of batching them once per display frame. The request lasts for one
+        // gesture. The setting is read once per game session (it can only be changed from the
+        // launcher settings, before the game starts).
+        if (event.actionMasked == MotionEvent.ACTION_DOWN &&
+            lowerTouchLatencyEnabled &&
+            (event.source and InputDevice.SOURCE_TOUCHSCREEN) == InputDevice.SOURCE_TOUCHSCREEN) {
+            window?.decorView?.requestUnbufferedDispatch(event)
         }
 
         if (PojavControls.ownsTouchInput()) {
             return super.dispatchTouchEvent(event)
+        }
+
+        if (org.levimc.launcher.core.mods.inbuilt.overlay.VirtualCursorMod.isActive()) {
+            org.levimc.launcher.core.mods.inbuilt.overlay.VirtualCursorMod.processTouchEvent(event, this)
+            return true
         }
 
         val action = event.actionMasked
@@ -531,11 +546,15 @@ class MinecraftActivity : MainActivity(), PojavControlsHost {
     }
 
     override fun pojavIsMenuOpen(): Boolean {
-        if (PreloaderInput.isShowingMenu() || PreloaderInput.isPauseMenuOpen()) return true
-        return !PreloaderInput.shouldForceGlobalModMenu() && !PreloaderInput.isHudScreenOpen()
+        return PreloaderInput.isShowingMenu() || PreloaderInput.isPauseMenuOpen() || !PreloaderInput.isHudScreenOpen()
+    }
+
+    override fun pojavSetInputActive(active: Boolean) {
+        PojavControlsMod.setEnabled(active)
     }
 
     override fun onPause() {
+        PojavControls.setActivityActive(false)
         overlayManager?.setActivityActive(false)
         overlayManager?.releaseModMenuShortcut()
         overlayManager?.releaseKeybinds()
@@ -551,6 +570,7 @@ class MinecraftActivity : MainActivity(), PojavControlsHost {
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
+        PojavControls.setActivityActive(hasFocus)
         if (!hasFocus) {
             overlayManager?.releaseModMenuShortcut()
             overlayManager?.releaseKeybinds()

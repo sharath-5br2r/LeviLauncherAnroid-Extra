@@ -164,7 +164,55 @@
                     android:id="@+id/cosmos_settings_container"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"/>
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/bg_changelog_card"
+                        android:padding="12dp"
+                        android:layout_marginBottom="8dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Upstream News · LiteLDev"
+                            android:textColor="@color/on_surface"
+                            android:textStyle="bold"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/tv_upstream_news_title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="No upstream news available."
+                            android:textColor="@color/on_surface"
+                            android:textStyle="bold"
+                            android:textSize="13sp"
+                            android:layout_marginTop="8dp" />
+
+                        <TextView
+                            android:id="@+id/tv_upstream_news_body"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/on_surface"
+                            android:textSize="12sp"
+                            android:alpha="0.75"
+                            android:layout_marginTop="4dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/cosmos_upstream_news_view_all"
+                            style="@style/Widget.Levi.Button.Secondary"
+                            android:layout_width="wrap_content"
+                            android:layout_height="36dp"
+                            android:layout_marginTop="6dp"
+                            android:text="View all upstream news"
+                            android:textSize="11sp" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
 
             </ScrollView>
 
