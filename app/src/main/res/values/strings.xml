@@ -17,6 +17,7 @@
     <string name="bedrock_edition">Bedrock Edition</string>
     <string name="bedrock_edition_bugrock">Bugrock Edition</string>
     <string name="current_instance">Current Instance</string>
+    <string name="architecture_builtin_mods_warning">Built-in mods are proprietary and are not available in the 32-bit ARM or x86_64 edition.</string>
 
     <!-- Mods -->
     <string name="mods_title">Mods (%d)</string>

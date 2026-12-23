@@ -127,6 +127,8 @@ public class MainActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        boolean limitedAbiBuild = getPackageName().endsWith(".x86_64") || !android.os.Process.is64Bit();
+        binding.architectureWarningCard.setVisibility(limitedAbiBuild ? View.VISIBLE : View.GONE);
         closeLauncherRestartAfterFirstDraw();
         setupNavBar();
         setupManagersAndHandlers();
