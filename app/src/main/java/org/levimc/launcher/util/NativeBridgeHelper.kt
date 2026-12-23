@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import org.json.JSONObject
 import org.levimc.launcher.core.minecraft.LauncherApplication
 import androidx.core.content.edit
@@ -14,8 +15,13 @@ import androidx.annotation.Keep
 
 @Keep
 object NativeBridgeHelper {
+    private const val TAG = "NativeBridgeHelper"
+
     @Volatile
     private var gxcoreLoaded = false
+
+    @Volatile
+    private var gxcoreFailure: String? = null
 
     @JvmStatic
     fun getAppContext(): Context {
@@ -29,6 +35,9 @@ object NativeBridgeHelper {
         if (cpuAbi.contains("x86") || cpuAbi.contains("armeabi-v7a")) return false
         return cpuAbi.contains("arm64") || cpuAbi.contains("aarch64")
     }
+
+    @JvmStatic
+    fun gxcoreFailureReason(): String? = gxcoreFailure
 
     @JvmStatic
     fun ensureGxCoreLoaded(): Boolean {
@@ -45,8 +54,14 @@ object NativeBridgeHelper {
                 try {
                     System.loadLibrary("gxcore")
                     gxcoreLoaded = true
+                    gxcoreFailure = null
                     true
-                } catch (_: Throwable) {
+                } catch (t: Throwable) {
+                    val message = t.message ?: t.javaClass.simpleName
+                    if (message != gxcoreFailure) {
+                        Log.e(TAG, "Failed to load libgxcore.so: $message")
+                    }
+                    gxcoreFailure = message
                     false
                 }
             }
@@ -76,8 +91,11 @@ object NativeBridgeHelper {
         }
         return try {
             nativeBootstrapGxCore()
+            gxcoreFailure = null
             true
-        } catch (_: Throwable) {
+        } catch (t: Throwable) {
+            gxcoreFailure = t.message ?: t.javaClass.simpleName
+            Log.w(TAG, "libgxcore.so loaded but the core bootstrap failed: $gxcoreFailure")
             false
         }
     }

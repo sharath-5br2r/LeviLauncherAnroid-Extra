@@ -69,7 +69,6 @@ import org.levimc.launcher.util.StorageAccess;
 import org.levimc.launcher.util.PermissionsHandler;
 import org.levimc.launcher.util.PersonalizationManager;
 import org.levimc.launcher.util.PlayStoreValidator;
-import org.levimc.launcher.util.ResourcepackHandler;
 
 import org.levimc.launcher.util.UIHelper;
 import org.levimc.launcher.core.content.ContentManager;
@@ -286,10 +285,9 @@ public class MainActivity extends BaseActivity {
     private void handleVersionDependentIntent() {
         if (versionManager == null || fileHandler == null) return;
         if (handleInstanceShortcutLaunch()) return;
-        if (!forwardIncomingMinecraftResourceToRunningGame()) {
-            checkResourcepack();
-            handleIncomingFiles();
-        }
+        // Packs, addons and worlds opened with the launcher are installed into the instance as content packages
+        // (FileHandler), as any file it imports, instead of being handed to the game.
+        handleIncomingFiles();
         handleMinecraftUriLaunch();
     }
 
@@ -366,10 +364,6 @@ public class MainActivity extends BaseActivity {
         }
     }
 
-    private void checkResourcepack() {
-        new ResourcepackHandler(this, minecraftLauncher).checkIntentForResourcepack();
-    }
-
     private void repairNeededVersions() {
         GameVersion selectedVersion = versionManager != null ? versionManager.getSelectedVersion() : null;
         if (selectedVersion != null && selectedVersion.needsRepair) {
@@ -377,7 +371,11 @@ public class MainActivity extends BaseActivity {
         }
     }
 
+    private CustomAlertDialog changelogDialog;
+    private final Runnable postEulaTask = this::showPostEulaFlow;
+
     private void showPostEulaFlow() {
+        if (isFinishing() || isDestroyed()) return;
         SharedPreferences prefs = getSharedPreferences("LauncherPrefs", MODE_PRIVATE);
         if (!prefs.getBoolean("eula_accepted", false) || postEulaFlowRunning || launcherInitialized) return;
         if (isInstanceShortcutIntent()) {
@@ -411,17 +409,11 @@ public class MainActivity extends BaseActivity {
                 .setPositiveButton(getString(R.string.eula_agree), v -> {
                     getSharedPreferences("LauncherPrefs", MODE_PRIVATE)
                             .edit().putBoolean("eula_accepted", true).apply();
-                    binding.getRoot().postDelayed(this::showPostEulaFlow, 220L);
+                    binding.getRoot().postDelayed(postEulaTask, 220L);
                 })
                 .setNegativeButton(getString(R.string.eula_exit), v -> finishAffinity());
         dia.setCancelable(false);
         dia.show();
-    }
-
-    @Override
-    protected void onDestroy() {
-        if (apkImportManager != null) apkImportManager.dispose();
-        super.onDestroy();
     }
 
     @Override
@@ -451,6 +443,17 @@ public class MainActivity extends BaseActivity {
                 refreshXboxFriendsCard();
             }
         }
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (apkImportManager != null) apkImportManager.dispose();
+        if (changelogDialog != null) {
+            changelogDialog.dismissImmediately();
+            changelogDialog = null;
+        }
+        if (binding != null) binding.getRoot().removeCallbacks(postEulaTask);
+        super.onDestroy();
     }
 
     @Override
@@ -1123,9 +1126,6 @@ public class MainActivity extends BaseActivity {
     private void handleIncomingFiles() {
         if (fileHandler == null) return;
         Intent intent = getIntent();
-        if (MinecraftImportIntents.isMinecraftResourceIntent(this, intent)) {
-            return;
-        }
         if (intent != null && intent.getData() != null) {
             Uri data = intent.getData();
             if ("minecraft".equals(data.getScheme())) {
@@ -1151,24 +1151,6 @@ public class MainActivity extends BaseActivity {
                 if (binding != null) binding.progressLoader.setProgress(progress);
             }
         }, false);
-    }
-
-    private boolean forwardIncomingMinecraftResourceToRunningGame() {
-        Intent intent = getIntent();
-        if (!MinecraftImportIntents.isMinecraftResourceIntent(this, intent)) {
-            return false;
-        }
-        if (!MinecraftImportIntents.forwardToRunningMinecraft(this, intent)) {
-            return false;
-        }
-
-        clearIncomingIntent();
-        return true;
-    }
-
-    private void clearIncomingIntent() {
-        Intent cleanIntent = new Intent(this, MainActivity.class);
-        setIntent(cleanIntent);
     }
 
     private void handleMinecraftUriLaunch() {

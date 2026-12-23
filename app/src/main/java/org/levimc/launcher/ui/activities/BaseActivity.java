@@ -10,6 +10,8 @@ import android.content.res.Resources;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.GestureDetector;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
@@ -282,13 +284,13 @@ public class BaseActivity extends AppCompatActivity {
         View themeToggle = findViewById(R.id.nav_theme_toggle);
         if (themeToggle instanceof ImageView) {
             ThemeManager tm = new ThemeManager(this);
-            int mode = tm.getCurrentMode();
-            if (mode == ThemeManager.MODE_LIGHT || mode == ThemeManager.MODE_AMOLED) {
-                boolean amoled = mode == ThemeManager.MODE_AMOLED;
-                ((ImageView) themeToggle).setImageResource(amoled ? R.drawable.ic_moon : R.drawable.ic_sun);
+            if (tm.canQuickToggle()) {
+                int mode = tm.getCurrentMode();
+                boolean dark = mode == ThemeManager.MODE_DARK || mode == ThemeManager.MODE_AMOLED;
+                ((ImageView) themeToggle).setImageResource(dark ? R.drawable.ic_moon : R.drawable.ic_sun);
                 themeToggle.setVisibility(View.VISIBLE);
                 themeToggle.setOnClickListener(v -> new ThemeManager(this).setThemeMode(
-                        amoled ? ThemeManager.MODE_LIGHT : ThemeManager.MODE_AMOLED));
+                        mode == ThemeManager.MODE_LIGHT ? ThemeManager.MODE_DARK : ThemeManager.MODE_LIGHT));
             } else {
                 themeToggle.setVisibility(View.GONE);
             }
@@ -530,6 +532,7 @@ public class BaseActivity extends AppCompatActivity {
         super.onResume();
         int currentGen = ThemeManager.getThemeChangeGeneration();
         int currentPGen = PersonalizationManager.getChangeGeneration();
+        if (new ThemeManager(this).refreshScheduledMode()) currentGen = ThemeManager.getThemeChangeGeneration();
         if (appliedThemeGeneration != currentGen || appliedPersonalizationGeneration != currentPGen) {
             appliedThemeGeneration = currentGen;
             appliedPersonalizationGeneration = currentPGen;
@@ -537,6 +540,8 @@ public class BaseActivity extends AppCompatActivity {
             return;
         }
         refreshHistoryButtons();
+        scheduleHandler.removeCallbacks(scheduleCheck);
+        scheduleHandler.postDelayed(scheduleCheck, 60_000L);
         getDelegate().applyDayNight();
         hideSystemUI();
         int currentEffects = PersonalizationManager.getBackgroundEffectGeneration();

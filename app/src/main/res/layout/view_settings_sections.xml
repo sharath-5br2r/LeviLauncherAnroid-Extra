@@ -459,6 +459,29 @@
                         <View
                             style="@style/settings_Divider" />
                         <LinearLayout
+                            android:id="@+id/use_wallpaper_color_row"
+                            style="@style/settings_Row">
+
+                            <LinearLayout
+                                style="@style/settings_RowText">
+
+                                <TextView
+                                    style="@style/settings_RowTitle"
+                                    android:text="@string/wallpaper_color_from_wallpaper" />
+                                <TextView
+                                    style="@style/settings_RowDesc"
+                                    android:text="@string/wallpaper_color_desc" />
+                            </LinearLayout>
+
+                            <com.google.android.material.switchmaterial.SwitchMaterial
+                                android:id="@+id/switch_use_wallpaper_color"
+                                style="@style/settings_Switch"
+                                android:contentDescription="@string/wallpaper_color_from_wallpaper"
+                                android:saveEnabled="false" />
+                        </LinearLayout>
+                        <View
+                            style="@style/settings_Divider" />
+                        <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="vertical"
@@ -1036,6 +1059,25 @@
                             android:paddingStart="20dp"
                             android:paddingEnd="20dp"
                             android:text="@string/check_update" />
+                    </LinearLayout>
+                    <View
+                        style="@style/settings_Divider" />
+                    <LinearLayout
+                        style="@style/settings_Row">
+
+                        <LinearLayout
+                            style="@style/settings_RowText">
+
+                            <TextView
+                                style="@style/settings_RowTitle"
+                                android:text="@string/beta_updates" />
+                            <TextView
+                                style="@style/settings_RowDesc"
+                                android:text="@string/beta_updates_desc" />
+                        </LinearLayout>
+                        <com.google.android.material.switchmaterial.SwitchMaterial
+                            android:id="@+id/switch_beta_updates"
+                            style="@style/settings_Switch" />
                     </LinearLayout>
                     <View
                         style="@style/settings_Divider" />

@@ -71,6 +71,10 @@ public class PackageActivity extends BaseActivity {
     public static final String EXTRA_VERSION = "version";
     /** Opens on the Versions tab (the Browse list's Install button). */
     public static final String EXTRA_SHOW_VERSIONS = "show_versions";
+    /** The variant a levimc:// link names ("" the default one); absent when the page was not opened by a link. */
+    public static final String EXTRA_LINK_VARIANT = "link_variant";
+    /** The version a levimc:// link names, or "". */
+    public static final String EXTRA_LINK_VERSION = "link_version";
     /** Result extra: the owner the Browse tab that opened this page lists ("More by owner"). */
     public static final String RESULT_AUTHOR = "author";
 
@@ -385,12 +389,24 @@ public class PackageActivity extends BaseActivity {
         variants = p.variants;
         activeVariant = initialVariant(p);
         selectedGame = PackageActivity.VersionGrouping.ALL;
+        String linkVersion = PackageService.trim(getIntent().getStringExtra(EXTRA_LINK_VERSION));
+        if (!linkVersion.isEmpty() && (activeVariant == null || !activeVariant.versions.contains(linkVersion))) {
+            Toast.makeText(this, getString(R.string.pkg_link_version_missing, linkVersion), Toast.LENGTH_LONG).show();
+        }
         bindVariantSpinner();
         renderVersions();
         loadReadme(p);
     }
 
     private CatalogModels.Variant initialVariant(CatalogModels.Pkg p) {
+        String linkVariant = getIntent().getStringExtra(EXTRA_LINK_VARIANT);
+        if (linkVariant != null) {
+            for (CatalogModels.Variant v : variants) {
+                if (LegacyVariants.same(v.key, linkVariant)) {
+                    return v;
+                }
+            }
+        }
         String routeVariant = PackagesActivity.Links.routeVariant(identifier);
         if (!routeVariant.isEmpty()) {
             for (CatalogModels.Variant v : variants) {
@@ -634,8 +650,10 @@ public class PackageActivity extends BaseActivity {
             for (CatalogModels.PackageFile f : variant.files) {
                 boolean hasLL = !f.llRanges.isEmpty();
                 List<String> games = hasLL && db != null && !db.isEmpty()
-                        ? CatalogModels.Versions.supportedGameVersionsOf(f, db)
-                        : Collections.emptyList();
+                        ? CatalogModels.Versions.supportedGameVersionsOf(f, db) : Collections.emptyList();
+                if (games.isEmpty() && f.catalogGames != null && (!hasLL || db == null || db.isEmpty())) {
+                    games = f.catalogGames;
+                }
                 out.add(new FileState(f, games, hasLL));
             }
             return out;
@@ -665,7 +683,8 @@ public class PackageActivity extends BaseActivity {
                         ? Collections.singletonList("")
                         : state.supportedGameVersions;
                 for (String game : targets) {
-                    if (!ALL.equals(active) && !game.equals(active) && state.hasLLRequirement) {
+                    if (!ALL.equals(active) && !game.equals(active)
+                            && (state.hasLLRequirement || !CatalogModels.Versions.runsOn(state.file, active))) {
                         continue;
                     }
                     String key = game + "\u0000" + String.join("\u0001", ranges) + "\u0002" + String.join("\u0001", gameRanges);
