@@ -202,7 +202,7 @@ public final class ExternalModsActivity extends BaseActivity {
     }
 
     private void updateSortText() {
-        sort.setText(getString(R.string.mods_external_sort, getString(sortMode == SORT_NAME
+        sort.setText(getString(R.string.external_mods_sort_label, getString(sortMode == SORT_NAME
                 ? R.string.external_mods_sort_name
                 : R.string.external_mods_sort_newest)));
     }
@@ -255,7 +255,7 @@ public final class ExternalModsActivity extends BaseActivity {
         boolean narrowed = !query.isEmpty() || filterCompatibleOnly && !allMods.isEmpty();
         empty.setText(narrowed ? R.string.mods_empty_filtered : R.string.no_mods_found);
         clearFilters.setVisibility(narrowed ? View.VISIBLE : View.GONE);
-        resultCount.setText(getString(R.string.external_mods_results, filtered.size(), allMods.size()));
+        resultCount.setText(getString(R.string.external_mods_results_count, filtered.size(), allMods.size()));
         recycler.setVisibility(filtered.isEmpty() ? View.GONE : View.VISIBLE);
         updateStatus();
     }

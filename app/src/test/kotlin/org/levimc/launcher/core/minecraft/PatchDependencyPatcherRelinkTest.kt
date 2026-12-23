@@ -24,7 +24,11 @@ class PatchDependencyPatcherRelinkTest {
         val neededOffsets: List<Int>
     )
 
-    private class ElfBuilder(soname: String, needed: List<String>, tailRefIntoSoname: Boolean) {
+    private class ElfBuilder(
+        soname: String,
+        needed: List<String>,
+        private val tailRefIntoSoname: Boolean
+    ) {
         val dynstr = StringBuilder()
 
         fun intern(value: String): Int {
@@ -49,7 +53,7 @@ class PatchDependencyPatcherRelinkTest {
         val totalSize = shdrOffset + 3 * 40
 
         fun build(target: File): ElfLayout {
-            val buffer = ByteBuffer.allocate(totalSize).order(ByteOrder.LITTLE_ENDIAN)
+            val buffer = ByteBuffer.allocate(totalSize + 64).order(ByteOrder.LITTLE_ENDIAN)
             buffer.put(byteArrayOf(0x7f, 'E'.code.toByte(), 'L'.code.toByte(), 'F'.code.toByte()))
             buffer.put(1)
             buffer.put(1)
@@ -100,7 +104,6 @@ class PatchDependencyPatcherRelinkTest {
 
             buffer.put(dynstrBytes)
 
-            buffer.putInt(0)
             buffer.putInt(0)
             buffer.putInt(0)
             buffer.putInt(0)

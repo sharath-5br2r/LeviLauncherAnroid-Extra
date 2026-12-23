@@ -453,7 +453,7 @@ public class WorldCreator {
         if (parts == null || parts.length < 3) return "1.21.50";
         StringBuilder sb = new StringBuilder();
         sb.append(parts[0]).append('.').append(parts[1]).append('.').append(parts[2]);
-        if (parts.length >= 4) sb.append('.').append(parts[3]);
+        if (parts.length >= 4 && parts[3] != 0) sb.append('.').append(parts[3]);
         return sb.toString();
     }
 

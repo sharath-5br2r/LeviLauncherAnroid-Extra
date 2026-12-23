@@ -161,7 +161,7 @@ public class ModsFullscreenActivity extends BaseActivity {
         addModButton.setVisibility(View.VISIBLE);
         addModButton.setOnClickListener(v -> showAddModDialog());
 
-        findViewById(R.id.mods_get_button).setOnClickListener(this::openLeviMC);
+        findViewById(R.id.mods_get_button).setOnClickListener(this::showGetModsMenu);
 
         modMenuSwitch = findViewById(R.id.mod_menu_switch);
         syncModMenuSwitch();

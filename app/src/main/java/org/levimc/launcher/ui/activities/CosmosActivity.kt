@@ -43,7 +43,7 @@ class CosmosActivity : BaseActivity() {
         addSwitchItem(
             label = "Cosmos in-game news",
             defChecked = manager.isNewsEnabled,
-            iconRes = R.drawable.ic_news,
+            iconRes = R.drawable.ic_nav_news,
         ) { _, isChecked ->
             manager.setNews(isChecked)
             val message = if (isChecked) "Cosmos game news enabled" else "Cosmos game news disabled"

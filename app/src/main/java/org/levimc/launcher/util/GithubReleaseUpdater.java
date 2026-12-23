@@ -93,17 +93,9 @@ public class GithubReleaseUpdater {
         String[] q = b.split("[.-]");
         int len = Math.max(p.length, q.length);
         for (int i = 0; i < len; i++) {
-            try {
-                int vi = i < x.length ? Integer.parseInt(x[i]) : 0;
-                int vj = i < y.length ? Integer.parseInt(y[i]) : 0;
-                if (vi > vj) return 1;
-                if (vi < vj) return -1;
-            } catch (NumberFormatException e) {
-                String si = i < x.length ? x[i] : "";
-                String sj = i < y.length ? y[i] : "";
-                int cmp = si.compareTo(sj);
-                if (cmp != 0) return cmp;
-            }
+            int vi = i < p.length ? leadingNumber(p[i]) : 0;
+            int vj = i < q.length ? leadingNumber(q[i]) : 0;
+            if (vi != vj) return vi > vj ? 1 : -1;
         }
         return 0;
     }
@@ -215,49 +207,13 @@ public class GithubReleaseUpdater {
     }
 
     public void checkUpdate() {
-        if (!UPDATE_FLOW_ACTIVE.compareAndSet(false, true)) {
-            activity.runOnUiThread(() ->
-                    Toast.makeText(activity, R.string.update_check_in_progress, Toast.LENGTH_SHORT).show());
-            return;
-        }
-        String url = String.format(GITHUB_LATEST_API, owner, repo);
-        Request request = new Request.Builder().url(url).build();
-        client.newCall(request).enqueue(new Callback() {
-            @Override
-            public void onFailure(Call call, IOException e) {
-                Log.e(TAG, "Request failed: " + e.getMessage());
-                releaseUpdateFlow();
-                activity.runOnUiThread(() ->
-                        Toast.makeText(activity, activity.getString(R.string.update_check_failed, e.getMessage()), Toast.LENGTH_LONG).show());
-            }
-
-            @Override
-            public void onResponse(Call call, Response response) {
-                try {
-                    String body = response.body().string();
-                    JSONObject json = new JSONObject(body);
-                    String latestVersion = json.getString("tag_name");
-                    String releaseTitle = json.optString("name", latestVersion);
-                    JSONArray assets = json.getJSONArray("assets");
-                    JSONObject apkAsset = pickApkAsset(assets);
-                    if (apkAsset == null) {
-                        Log.e(TAG, "No APK asset found in release.");
-                        releaseUpdateFlow();
-                        return;
-                    }
-                    String downloadUrl = apkAsset.optString("browser_download_url");
-                    long apkSize = apkAsset.optLong("size", -1L);
-                    String localVersion = activity.getPackageManager().getPackageInfo(activity.getPackageName(), 0).versionName;
-                    if (compareVersion(latestVersion, localVersion) > 0) {
-                        openUpdateDetails(releaseTitle, downloadUrl, apkSize, false);
-                    } else {
-                        releaseUpdateFlow();
-                        activity.runOnUiThread(() ->
-                                Toast.makeText(activity, activity.getString(R.string.already_latest_version, localVersion), Toast.LENGTH_SHORT).show());
-                    }
-                } catch (Exception e) {
-                    Log.e(TAG, "Parse error: " + e.getMessage());
-                    releaseUpdateFlow();
+        new Thread(() -> {
+            try {
+                String localVersion = localVersion();
+                Release r = fetch(localVersion);
+                if (r != null) {
+                    showUpdateDialog(r.version, r.apkUrl);
+                } else {
                     activity.runOnUiThread(() ->
                             Toast.makeText(activity, activity.getString(R.string.already_latest_version, localVersion), Toast.LENGTH_SHORT).show());
                 }
@@ -284,34 +240,14 @@ public class GithubReleaseUpdater {
         }, "update-check").start();
     }
 
-            @Override
-            public void onResponse(Call call, Response response) {
-                try {
-                    String body = response.body().string();
-                    JSONObject json = new JSONObject(body);
-                    String latestVersion = json.getString("tag_name");
-                    String releaseTitle = json.optString("name", latestVersion);
-                    JSONArray assets = json.getJSONArray("assets");
-                    JSONObject apkAsset = pickApkAsset(assets);
-                    if (apkAsset == null) {
-                        Log.e(TAG, "No APK asset found in release.");
-                        releaseUpdateFlow();
-                        return;
-                    }
-                    String downloadUrl = apkAsset.optString("browser_download_url");
-                    long apkSize = apkAsset.optLong("size", -1L);
-                    String localVersion = activity.getPackageManager().getPackageInfo(activity.getPackageName(), 0).versionName;
-
-                    if (compareVersion(latestVersion, localVersion) > 0) {
-                        openUpdateDetails(releaseTitle, downloadUrl, apkSize, true);
-                    } else {
-                        releaseUpdateFlow();
-                    }
-                } catch (Exception e) {
-                    Log.e(TAG, "Parse error: " + e.getMessage());
-                    releaseUpdateFlow();
-                }
-            }
+    private void showUpdateDialog(String version, String url) {
+        activity.runOnUiThread(() -> {
+            CustomAlertDialog dialog = new CustomAlertDialog(activity);
+            dialog.setTitleText(activity.getString(R.string.new_version_found, version));
+            dialog.setMessage(activity.getString(R.string.update_question));
+            dialog.setPositiveButton(activity.getString(R.string.download_update), (d) -> downloadAndInstall(url, version, null));
+            dialog.setNegativeButton(activity.getString(R.string.cancel), null);
+            dialog.show();
         });
     }
 
@@ -491,8 +427,8 @@ public class GithubReleaseUpdater {
         return universal != null ? universal : fallback;
     }
 
-    private void openUpdateDetails(String releaseTitle, String downloadUrl,
-                                    long apkSize, boolean showAskDialog) {
+    private void openUpdateDetails(String releaseTitle, String releaseNotes,
+                                    String downloadUrl, long apkSize, boolean showAskDialog) {
         UpdateDetailsActivity.start(activity.getApplicationContext(), releaseTitle,
                 downloadUrl, apkSize, showAskDialog);
     }

@@ -49,7 +49,14 @@ public final class GithubUrls {
         HttpUrl u = HttpUrl.parse(url);
         if (u == null || !u.isHttps()) return null;
         String host = u.host().toLowerCase(Locale.ROOT);
-        if (host.equals("github.com")) return PackageEngine.githubProxied(proxy.trim(), url);
+        if (host.equals("github.com")) {
+            String configured = proxy.trim().replaceAll("/+$", "");
+            if (!configured.endsWith("/https://github.com") && !configured.endsWith("/github.com")) {
+                return configured + u.encodedPath()
+                        + (u.encodedQuery() == null ? "" : "?" + u.encodedQuery());
+            }
+            return PackageEngine.githubProxied(configured, url);
+        }
         if (!CONTENT_HOSTS.contains(host)) return null;
         String base = proxy.trim().replaceAll("/+$", "");
         if (!base.endsWith("/" + GITHUB_ORIGIN)) return null;

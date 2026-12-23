@@ -959,6 +959,7 @@ class GamePackageManager private constructor(
     companion object {
         private const val TAG = "GamePackageManager"
         private const val EXTRACTOR_VERSION = 3
+        private const val GXCORE = "libgxcore.so"
         private const val MEDIA_DECODER = "libMediaDecoders_Android.so"
         private const val MAE_SDK = "libmaesdk.so"
         private val BUNDLED_LIBRARIES = arrayOf(

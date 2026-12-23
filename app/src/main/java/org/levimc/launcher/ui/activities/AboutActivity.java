@@ -45,6 +45,8 @@ public class AboutActivity extends BaseActivity {
     private static final String MODDER_AVATAR_URL = "https://avatars.githubusercontent.com/sang765";
     private static final String URL_YOUTUBE = "https://www.youtube.com/c/mrpokeg";
     private static final String URL_CONTRIBUTORS = "https://api.github.com/repos/sharath-5br2r/LeviLauncherAnroid-Extra/contributors";
+    private static final String URL_LICENSE = "https://github.com/LiteLDev/LeviLauncher-Android/blob/main/LICENSE";
+    private static final String URL_RHYMC = "https://rhymc.com/";
 
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private final OkHttpClient client = new OkHttpClient();
@@ -67,7 +69,6 @@ public class AboutActivity extends BaseActivity {
     }
 
     private void styleActions() {
-        tintChip(R.id.about_authors_chip, R.id.about_authors_icon, UiKit.accent(this));
         tintChip(R.id.about_thanks_chip, R.id.about_thanks_icon, UiKit.AMBER);
         tintChip(R.id.about_source_chip, R.id.about_source_icon, UiKit.BLUE);
         clearIconTint(R.id.btn_afdian);
@@ -173,7 +174,6 @@ public class AboutActivity extends BaseActivity {
         setupLinkButton(R.id.btn_patreon, URL_PATREON);
         setupLinkButton(R.id.btn_github_repo, URL_REPO);
         setupLinkButton(R.id.btn_github_org, URL_ORG);
-        setupLinkButton(R.id.btn_github_modder, URL_ORG);
         setupLinkButton(R.id.btn_issues, URL_ISSUES);
         setupLinkButton(R.id.btn_star_fork, URL_REPO);
         setupLinkButton(R.id.btn_youtube_maintainer, URL_YOUTUBE);

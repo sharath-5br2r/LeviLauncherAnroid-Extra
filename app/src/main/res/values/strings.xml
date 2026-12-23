@@ -282,10 +282,14 @@
     <string name="korean">한국어 (Korean)</string>
     <string name="thai">ไทย (Thai)</string>
     <string name="chinese">简体中文 (Chinese)</string>
+    <string name="chinese_traditional">繁體中文 (Traditional Chinese)</string>
     <string name="french">Français (French)</string>
+    <string name="german">Deutsch (German)</string>
     <string name="hindi">हिन्दी (Hindi)</string>
     <string name="indonesian">Bahasa Indonesia (Indonesian)</string>
+    <string name="italian">Italiano (Italian)</string>
     <string name="japanese">日本語 (Japanese)</string>
+    <string name="polish">Polski (Polish)</string>
     <string name="portuguese">Português (Portuguese)</string>
     <string name="russian">Русский (Russian)</string>
     <string name="spanish">Español (Spanish)</string>
@@ -1050,6 +1054,7 @@
     <string name="mod_config_hotbar_slot_size">Hotbar slot %1$d size (dp)</string>
     <string name="mod_config_hotbar_slot_opacity">Hotbar slot %1$d opacity</string>
     <!-- Changelog & News -->
+    <string name="changelog_translate">Translate</string>
     <string name="changelog_title">What’s new</string>
     <string name="changelog_version">LeviLauncher %1$s</string>
     <string name="changelog_continue">Continue</string>
@@ -1369,6 +1374,9 @@
     <string name="external_mods_sort_newest">Newest</string>
     
     <string name="external_mods_sort_name">Name A–Z</string>
+    <string name="external_mods_sort_label">Sort: %1$s</string>
+    <string name="external_mods_results_count">Showing %1$d of %2$d mods</string>
+    <string name="external_mods_author">by %1$s</string>
     
     <string name="external_mods_empty">No mods match these filters</string>
     
@@ -1402,6 +1410,8 @@
     
     <string name="external_mods_ad_download">Ad download</string>
     
+    <string name="mods_external_join">Join the LeviMC modding community</string>
+    <string name="mods_external_compatible">Compatible with this Minecraft version</string>
     <string name="external_mods_external_link">External link</string>
     
     <string name="external_mods_open_link">Open Link</string>
@@ -1751,9 +1761,12 @@
     
     <string name="cf_browse_skins">Skins</string>
     
-    <string name="wallpaper_color_from_wallpaper">Use wallpaper color</string>
+        <string name="wallpaper_color_desc">Use the current Android wallpaper to choose the launcher accent color.</string>
+<string name="wallpaper_color_from_wallpaper">Use wallpaper color</string>
     
-    <string name="wallpaper_color_applied">Accent color taken from the wallpaper</string>
+        <string name="beta_updates">Receive beta updates</string>
+    <string name="beta_updates_desc">Enable to receive prerelease updates.</string>
+<string name="wallpaper_color_applied">Accent color taken from the wallpaper</string>
     
     <string name="wallpaper_color_failed">Couldn\'t get the color from the wallpaper</string>
     
@@ -1761,7 +1774,8 @@
     
     <string name="wallpaper_color_failed_storage_message">On Android 11 and below, reading the wallpaper needs Storage access. Grant the permission and try again.</string>
     
-    <string name="abi_warning_title">Warning!</string>
+        <string name="crumb_news">News</string>
+<string name="abi_warning_title">Warning!</string>
     
     <string name="abi_warning_message">You are using an arm64-v8a device. Running the armeabi-v7a build of %1$s may be unstable. Do you want to get the arm64-v8a build of %1$s instead?</string>
     

@@ -12,6 +12,7 @@ public class FeatureSettings {
     private boolean memoryEditorEnabled = false;
     private boolean appLevelLoggingEnabled = false;
     private boolean foregroundServiceEnabled = false;
+    private boolean betaUpdatesEnabled = false;
 
     private boolean discordRpcEnabled = false;
 private boolean lowerTouchLatencyEnabled = false;

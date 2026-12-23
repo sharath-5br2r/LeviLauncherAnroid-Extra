@@ -103,7 +103,7 @@ public final class ExternalModsAdapter extends RecyclerView.Adapter<ExternalMods
         holder.name.setText(MinecraftTextFormatter.format(mod.name));
         holder.author.setVisibility(TextUtils.isEmpty(mod.author) ? View.GONE : View.VISIBLE);
         holder.author.setText(TextUtils.isEmpty(mod.author) ? ""
-                : ctx.getString(R.string.mods_external_author, mod.author));
+                : ctx.getString(R.string.external_mods_author, mod.author));
         holder.version.setText(release == null || TextUtils.isEmpty(release.version) ? ""
                 : "· " + versionLabel(release.version));
         holder.description.setText(MinecraftTextFormatter.format(mod.description));

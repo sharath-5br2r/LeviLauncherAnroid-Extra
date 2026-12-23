@@ -52,9 +52,7 @@ public class DiscordPresencePayloadTest {
         assertFalse(activity.containsKey("buttons"));
         assertFalse(activity.containsKey("metadata"));
 
-        Map<String, Object> timestamps = (Map<String, Object>) activity.get("timestamps");
-        assertFalse(timestamps.containsKey("start"));
-        assertFalse(timestamps.containsKey("end"));
+        assertFalse(activity.containsKey("timestamps"));
     }
 
     @Test
@@ -131,8 +129,10 @@ public class DiscordPresencePayloadTest {
 
     @Test
     public void presenceWrapperCarriesActivitiesAndStatus() {
+        PresencePayload activityPayload = new PresencePayload("app-1");
+        activityPayload.setName("Game");
         Map<String, Object> presence = PresencePayload.presence(
-                List.of(new PresencePayload("app-1").toActivityMap()),
+                List.of(activityPayload.toActivityMap()),
                 "online",
                 false);
 

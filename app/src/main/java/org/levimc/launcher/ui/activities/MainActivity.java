@@ -608,7 +608,6 @@ public class MainActivity extends BaseActivity {
         UiKit.tintIconChip(binding.homeCurseforgeChip, null, UiKit.ORANGE);
         UiKit.tintIconChip(binding.homePkgChip, binding.homePkgIcon, UiKit.GREEN);
 
-        UiKit.tintIconChip(binding.homeExternalModsChip, binding.homeExternalModsIcon, UiKit.INDIGO);
         UiKit.tintIconChip(binding.xboxFriendsChip, binding.xboxFriendsIcon, UiKit.GREEN);
 
     }

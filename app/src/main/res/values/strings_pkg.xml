@@ -499,6 +499,8 @@
     <string name="pkg_modpack_export_section_worlds">Worlds</string>
     <string name="pkg_modpack_export_required">required</string>
     <string name="pkg_modpack_export_total">Shared files: %1$s</string>
+    <string name="pkg_modpack_export_kind_modpack">Modpack: importing creates a new instance with LeviLamina %1$s.</string>
+    <string name="pkg_modpack_export_kind_content">Content pack: does not require LeviLamina and can be installed to any game version.</string>
     <string name="pkg_modpack_export_kind_loader">A modpack for Minecraft %1$s with LeviLamina %2$s: importing it sets up a new instance of that game.</string>
     <string name="pkg_modpack_export_kind_no_loader">A modpack for Minecraft %1$s without LeviLamina: importing it sets up a new instance of that game.</string>
     <string name="pkg_modpack_export_no_game_version">This instance cannot be exported as a modpack: its game version is unknown or cannot be written as a.b.c (such as 1.21.132).</string>

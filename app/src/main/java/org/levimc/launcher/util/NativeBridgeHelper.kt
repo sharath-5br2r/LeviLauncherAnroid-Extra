@@ -31,7 +31,7 @@ object NativeBridgeHelper {
     private fun isArm64Process(): Boolean {
         val arch = System.getProperty("os.arch") ?: ""
         if (arch.contains("aarch64") || arch.contains("arm64")) return true
-        val cpuAbi = android.os.Build.CPU_ABI
+        val cpuAbi = android.os.Build.CPU_ABI ?: ""
         if (cpuAbi.contains("x86") || cpuAbi.contains("armeabi-v7a")) return false
         return cpuAbi.contains("arm64") || cpuAbi.contains("aarch64")
     }
